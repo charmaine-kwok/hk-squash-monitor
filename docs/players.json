@@ -992,10 +992,10 @@
               "ranking": "0",
               "points": 25.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 51.0
             },
             {
               "order": 2,
@@ -1004,10 +1004,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 3,
@@ -1016,10 +1016,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 24.0
             },
             {
               "order": 4,
@@ -1028,10 +1028,10 @@
               "ranking": "0",
               "points": 21.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 21.0
             },
             {
               "order": 5,
@@ -1040,10 +1040,10 @@
               "ranking": "0",
               "points": 21.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 21.0
             },
             {
               "order": 6,
@@ -1052,10 +1052,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 7,
@@ -1067,7 +1067,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 8,
@@ -1076,10 +1076,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 9,
@@ -1088,10 +1088,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 10,
@@ -1100,10 +1100,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             }
           ]
         },
@@ -1117,10 +1117,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 3,
+              "won": 3,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 72.0
             },
             {
               "order": 2,
@@ -1129,10 +1129,10 @@
               "ranking": "0",
               "points": 19.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 39.0
             },
             {
               "order": 3,
@@ -1141,10 +1141,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 30.0
             },
             {
               "order": 4,
@@ -1156,7 +1156,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 5,
@@ -1168,7 +1168,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 6,
@@ -1177,10 +1177,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 7,
@@ -1192,7 +1192,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 8,
@@ -1201,10 +1201,10 @@
               "ranking": "0",
               "points": 7.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 15.0
             },
             {
               "order": 9,
@@ -1213,10 +1213,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 36.0
             },
             {
               "order": 10,
@@ -1225,10 +1225,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 11,
@@ -1237,10 +1237,10 @@
               "ranking": "0",
               "points": 0.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 0.0
             },
             {
               "order": 12,
@@ -1252,7 +1252,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             }
           ]
         },
@@ -1266,10 +1266,10 @@
               "ranking": "0",
               "points": 19.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 39.0
             },
             {
               "order": 2,
@@ -1278,10 +1278,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 24.0
             },
             {
               "order": 3,
@@ -1290,10 +1290,10 @@
               "ranking": "0",
               "points": 14.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 3,
+              "won": 1,
+              "lost": 2,
+              "total_game_points": 42.0
             },
             {
               "order": 4,
@@ -1302,10 +1302,10 @@
               "ranking": "0",
               "points": 7.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 15.0
             },
             {
               "order": 5,
@@ -1314,10 +1314,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 6,
@@ -1329,7 +1329,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 7,
@@ -1338,10 +1338,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 8,
@@ -1350,10 +1350,10 @@
               "ranking": "0",
               "points": 6.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 6.0
             },
             {
               "order": 9,
@@ -1365,7 +1365,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 10,
@@ -1374,10 +1374,10 @@
               "ranking": "0",
               "points": 11.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 3,
+              "won": 2,
+              "lost": 1,
+              "total_game_points": 33.0
             },
             {
               "order": 11,
@@ -1386,10 +1386,10 @@
               "ranking": "0",
               "points": 0.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 0.0
             }
           ]
         },
@@ -1406,7 +1406,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 2,
@@ -1415,10 +1415,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 3,
@@ -1430,7 +1430,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 4,
@@ -1442,7 +1442,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 5,
@@ -1454,7 +1454,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 6,
@@ -1466,7 +1466,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 7,
@@ -1478,7 +1478,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 8,
@@ -1490,7 +1490,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 9,
@@ -1499,10 +1499,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 10,
@@ -1514,7 +1514,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 11,
@@ -1523,10 +1523,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             }
           ]
         },
@@ -1540,10 +1540,10 @@
               "ranking": "0",
               "points": 27.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 54.0
             },
             {
               "order": 2,
@@ -1552,10 +1552,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 48.0
             },
             {
               "order": 3,
@@ -1564,10 +1564,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 4,
@@ -1576,10 +1576,10 @@
               "ranking": "0",
               "points": 6.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 6.0
             },
             {
               "order": 5,
@@ -1591,7 +1591,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 6,
@@ -1600,10 +1600,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 7,
@@ -1612,10 +1612,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 8,
@@ -1624,10 +1624,10 @@
               "ranking": "0",
               "points": 6.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 6.0
             },
             {
               "order": 9,
@@ -1639,7 +1639,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 10,
@@ -1648,10 +1648,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 11,
@@ -1663,7 +1663,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             }
           ]
         },
@@ -1677,10 +1677,10 @@
               "ranking": "0",
               "points": 13.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 27.0
             },
             {
               "order": 2,
@@ -1692,7 +1692,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 3,
@@ -1701,10 +1701,10 @@
               "ranking": "0",
               "points": 16.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 33.0
             },
             {
               "order": 4,
@@ -1716,7 +1716,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 5,
@@ -1725,10 +1725,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 24.0
             },
             {
               "order": 6,
@@ -1740,7 +1740,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 7,
@@ -1749,10 +1749,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 18.0
             },
             {
               "order": 8,
@@ -1764,7 +1764,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             }
           ]
         },
@@ -1781,7 +1781,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 2,
@@ -1790,10 +1790,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 48.0
             },
             {
               "order": 3,
@@ -1802,10 +1802,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 24.0
             },
             {
               "order": 4,
@@ -1814,10 +1814,10 @@
               "ranking": "0",
               "points": 19.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 39.0
             },
             {
               "order": 5,
@@ -1826,10 +1826,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 36.0
             },
             {
               "order": 6,
@@ -1838,10 +1838,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 7,
@@ -1850,10 +1850,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 8,
@@ -1862,10 +1862,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             },
             {
               "order": 9,
@@ -1877,7 +1877,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 10,
@@ -1889,7 +1889,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 11,
@@ -1901,7 +1901,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             }
           ]
         },
@@ -1915,10 +1915,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 2,
@@ -1927,10 +1927,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 3,
@@ -1939,10 +1939,10 @@
               "ranking": "0",
               "points": 13.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 27.0
             },
             {
               "order": 4,
@@ -1951,10 +1951,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 5,
@@ -1963,10 +1963,10 @@
               "ranking": "0",
               "points": 3.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 3.0
             },
             {
               "order": 6,
@@ -1975,10 +1975,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 7,
@@ -1990,7 +1990,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 8,
@@ -2002,7 +2002,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 9,
@@ -2011,10 +2011,10 @@
               "ranking": "0",
               "points": 1.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 3.0
             },
             {
               "order": 10,
@@ -2026,7 +2026,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 11,
@@ -2035,10 +2035,10 @@
               "ranking": "0",
               "points": 0.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 0.0
             }
           ]
         },
@@ -2052,10 +2052,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 2,
@@ -2067,7 +2067,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 3,
@@ -2076,10 +2076,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 36.0
             },
             {
               "order": 4,
@@ -2091,7 +2091,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 5,
@@ -2100,10 +2100,10 @@
               "ranking": "0",
               "points": 21.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 21.0
             },
             {
               "order": 6,
@@ -2112,10 +2112,10 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 24.0
             },
             {
               "order": 7,
@@ -2124,10 +2124,10 @@
               "ranking": "0",
               "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 12.0
             },
             {
               "order": 8,
@@ -2139,7 +2139,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 9,
@@ -2151,7 +2151,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 10,
@@ -2160,10 +2160,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 30.0
             },
             {
               "order": 11,
@@ -2172,10 +2172,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 12,
@@ -2184,10 +2184,10 @@
               "ranking": "0",
               "points": 15.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 15.0
             }
           ]
         },
@@ -2201,10 +2201,10 @@
               "ranking": "0",
               "points": 16.5,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 2,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 2,
+              "total_game_points": 33.0
             },
             {
               "order": 2,
@@ -2216,7 +2216,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 3,
@@ -2225,10 +2225,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 18.0
             },
             {
               "order": 4,
@@ -2240,7 +2240,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 5,
@@ -2249,10 +2249,10 @@
               "ranking": "0",
               "points": 16.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 33.0
             },
             {
               "order": 6,
@@ -2264,7 +2264,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 7,
@@ -2276,7 +2276,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 8,
@@ -2288,7 +2288,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 9,
@@ -2300,7 +2300,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 10,
@@ -2309,10 +2309,10 @@
               "ranking": "0",
               "points": 3.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "lost": 1,
+              "total_game_points": 3.0
             },
             {
               "order": 11,
@@ -2324,7 +2324,7 @@
               "games_played": 0,
               "won": 0,
               "lost": 0,
-              "total_game_points": 0
+              "total_game_points": 0.0
             },
             {
               "order": 12,
@@ -2333,10 +2333,10 @@
               "ranking": "0",
               "points": 10.5,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
-              "lost": 0,
-              "total_game_points": 0
+              "games_played": 2,
+              "won": 1,
+              "lost": 1,
+              "total_game_points": 21.0
             }
           ]
         }
