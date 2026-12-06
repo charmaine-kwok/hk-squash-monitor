@@ -380,14 +380,15 @@ def add_individual_matches_to_message(
         result_type = match.get("result_type")
 
         if result_type == "concession":
-            if player1:
-                message += f"\n{position}. " f"{player1} — " f"CR (3-0)"
 
-            elif player2:
-                message += f"\n{position}. " f"{player2} — " f"CR (3-0)"
+            if player1 and not player2:
+                message += f"\n{position}. " f"{player1} vs " f"No opponent — " f"CR (3-0)"
+
+            elif player2 and not player1:
+                message += f"\n{position}. " f"No opponent vs " f"{player2} — " f"CR (0-3)"
 
             else:
-                message += f"\n{position}. " f"CR (3-0)"
+                message += f"\n{position}. " f"Players unresolved — CR"
 
             continue
 
