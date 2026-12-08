@@ -236,12 +236,12 @@
               "hks_no": "34461",
               "name": "Jin Olivia",
               "ranking": "0",
-              "points": 27.0,
+              "points": 25.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 2,
+              "games_played": 3,
+              "won": 3,
               "lost": 0,
-              "total_game_points": 54.0
+              "total_game_points": 75.0
             },
             {
               "order": 2,
@@ -320,12 +320,12 @@
               "hks_no": "35141",
               "name": "Ng Hei Ching",
               "ranking": "0",
-              "points": 21.0,
+              "points": 21.75,
               "overall_rank": null,
-              "games_played": 3,
-              "won": 3,
+              "games_played": 4,
+              "won": 4,
               "lost": 0,
-              "total_game_points": 63.0
+              "total_game_points": 87.0
             },
             {
               "order": 9,
@@ -344,24 +344,24 @@
               "hks_no": "35410",
               "name": "Sun Hoi Ting",
               "ranking": "0",
-              "points": null,
+              "points": 21.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0.0
+              "total_game_points": 21.0
             },
             {
               "order": 11,
               "hks_no": "35194",
               "name": "Li Wai Wai",
               "ranking": "0",
-              "points": null,
+              "points": 18.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0.0
+              "total_game_points": 18.0
             }
           ]
         },
@@ -635,12 +635,12 @@
               "hks_no": "34302",
               "name": "Ng Aurelia Kiu Hei",
               "ranking": "0",
-              "points": 21.0,
+              "points": 19.5,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 1,
-              "lost": 0,
-              "total_game_points": 21.0
+              "lost": 1,
+              "total_game_points": 39.0
             },
             {
               "order": 4,
@@ -671,12 +671,12 @@
               "hks_no": "34078",
               "name": "Adjemian Kasey",
               "ranking": "0",
-              "points": 12.0,
+              "points": 11.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 1,
-              "lost": 1,
-              "total_game_points": 24.0
+              "lost": 2,
+              "total_game_points": 33.0
             },
             {
               "order": 7,
@@ -707,24 +707,24 @@
               "hks_no": "34789",
               "name": "Krefman Kylie Judith",
               "ranking": "0",
-              "points": 10.0,
+              "points": 9.0,
               "overall_rank": null,
-              "games_played": 3,
+              "games_played": 4,
               "won": 1,
-              "lost": 2,
-              "total_game_points": 30.0
+              "lost": 3,
+              "total_game_points": 36.0
             },
             {
               "order": 10,
               "hks_no": "34788",
               "name": "Carlsson Rosa",
               "ranking": "0",
-              "points": 18.0,
+              "points": 13.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 2,
-              "lost": 0,
-              "total_game_points": 36.0
+              "lost": 1,
+              "total_game_points": 39.0
             }
           ]
         },

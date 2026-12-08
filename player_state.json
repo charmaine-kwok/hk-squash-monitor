@@ -668,8 +668,12 @@
       },
       "34789": {
         "name": "Krefman Kylie Judith",
-        "average": 10.0,
-        "matches_played": 3
+        "average": 9.0,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 36.0,
+        "won": 1,
+        "lost": 3
       },
       "34026": {
         "name": "Cheng Hiu Tung Kaley",
@@ -687,17 +691,21 @@
       },
       "34302": {
         "name": "Ng Aurelia Kiu Hei",
-        "average": 21.0,
-        "matches_played": 1
+        "average": 19.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 39.0,
+        "won": 1,
+        "lost": 1
       },
       "34078": {
         "name": "Adjemian Kasey",
-        "average": 12.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 24.0,
+        "average": 11.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 33.0,
         "won": 1,
-        "lost": 1
+        "lost": 2
       },
       "34598": {
         "name": "Verma Tara",
@@ -706,12 +714,12 @@
       },
       "34788": {
         "name": "Carlsson Rosa",
-        "average": 18.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 36.0,
+        "average": 13.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 39.0,
         "won": 2,
-        "lost": 0
+        "lost": 1
       }
     },
     "Hong Kong Cricket Club L4 Rockettes": {
@@ -902,8 +910,12 @@
     "JESSICA L4 Mochis": {
       "34461": {
         "name": "Jin Olivia",
-        "average": 27.0,
-        "matches_played": 2
+        "average": 25.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 75.0,
+        "won": 3,
+        "lost": 0
       },
       "34258": {
         "name": "Kwok To Yan",
@@ -917,8 +929,12 @@
       },
       "35141": {
         "name": "Ng Hei Ching",
-        "average": 21.0,
-        "matches_played": 3
+        "average": 21.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 87.0,
+        "won": 4,
+        "lost": 0
       },
       "35157": {
         "name": "Pang Sze Yiu",
@@ -934,6 +950,24 @@
         "name": "Ho Chin Pik",
         "average": 16.5,
         "matches_played": 2
+      },
+      "35410": {
+        "name": "Sun Hoi Ting",
+        "average": 21.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 21.0,
+        "won": 1,
+        "lost": 0
+      },
+      "35194": {
+        "name": "Li Wai Wai",
+        "average": 18.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 18.0,
+        "won": 1,
+        "lost": 0
       }
     }
   }

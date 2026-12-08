@@ -1794,6 +1794,52 @@
         }
       ],
       "notification_sent": true
+    },
+    "27/11/2026|JESSICA L4 Mochis|Hong Kong Cricket Club L4|Harbour Road Sports Centre|19:00:00": {
+      "week": "week 6",
+      "date": "27/11/2026",
+      "team1": "JESSICA L4 Mochis",
+      "team2": "Hong Kong Cricket Club L4",
+      "team_result": "4-0(3-2,3-0,3-0,3-0)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Jin Olivia",
+          "player1_hks_no": "34461",
+          "player2": "Ng Aurelia Kiu Hei",
+          "player2_hks_no": "34302",
+          "score": "3-2",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Ng Hei Ching",
+          "player1_hks_no": "35141",
+          "player2": "Adjemian Kasey",
+          "player2_hks_no": "34078",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Sun Hoi Ting",
+          "player1_hks_no": "35410",
+          "player2": "Krefman Kylie Judith",
+          "player2_hks_no": "34789",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Li Wai Wai",
+          "player1_hks_no": "35194",
+          "player2": "Carlsson Rosa",
+          "player2_hks_no": "34788",
+          "score": "3-0",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   }
 }
