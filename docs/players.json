@@ -486,12 +486,12 @@
               "hks_no": "34672",
               "name": "Simmons Shirndre-Lee",
               "ranking": "0",
-              "points": null,
+              "points": 27.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0.0
+              "total_game_points": 27.0
             },
             {
               "order": 3,
@@ -560,10 +560,10 @@
               "ranking": "0",
               "points": 9.0,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 0,
-              "lost": 1,
-              "total_game_points": 9.0
+              "lost": 2,
+              "total_game_points": 18.0
             },
             {
               "order": 9,
@@ -582,24 +582,24 @@
               "hks_no": "34646",
               "name": "Mak Wing Sze",
               "ranking": "0",
-              "points": 10.0,
+              "points": 9.0,
               "overall_rank": null,
-              "games_played": 3,
+              "games_played": 4,
               "won": 1,
-              "lost": 2,
-              "total_game_points": 30.0
+              "lost": 3,
+              "total_game_points": 36.0
             },
             {
               "order": 11,
               "hks_no": "37073",
               "name": "Potter Kathryn Jane",
               "ranking": "0",
-              "points": 4.0,
+              "points": 7.5,
               "overall_rank": null,
-              "games_played": 3,
-              "won": 0,
+              "games_played": 4,
+              "won": 1,
               "lost": 3,
-              "total_game_points": 12.0
+              "total_game_points": 30.0
             }
           ]
         },
@@ -884,25 +884,25 @@
               "order": 3,
               "hks_no": "26243",
               "name": "Man Angela Pui Kei",
-              "ranking": "0",
-              "points": 11.25,
-              "overall_rank": null,
-              "games_played": 4,
+              "ranking": "5",
+              "points": 11.4,
+              "overall_rank": 5,
+              "games_played": 5,
               "won": 1,
-              "lost": 3,
-              "total_game_points": 45.0
+              "lost": 4,
+              "total_game_points": 57.0
             },
             {
               "order": 4,
               "hks_no": "34108",
               "name": "Dua Jigyasa",
               "ranking": "0",
-              "points": 6.0,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 0,
+              "games_played": 3,
+              "won": 1,
               "lost": 2,
-              "total_game_points": 12.0
+              "total_game_points": 36.0
             },
             {
               "order": 5,
@@ -921,12 +921,12 @@
               "hks_no": "26526",
               "name": "Tsang Lorita Yau Ching",
               "ranking": "0",
-              "points": 7.0,
+              "points": 10.5,
               "overall_rank": null,
-              "games_played": 3,
-              "won": 1,
+              "games_played": 4,
+              "won": 2,
               "lost": 2,
-              "total_game_points": 21.0
+              "total_game_points": 42.0
             },
             {
               "order": 7,
