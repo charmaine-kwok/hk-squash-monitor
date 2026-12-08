@@ -990,24 +990,24 @@
               "hks_no": "35267",
               "name": "Yu Tak Gi",
               "ranking": "0",
-              "points": 25.5,
+              "points": 23.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 2,
-              "lost": 0,
-              "total_game_points": 51.0
+              "lost": 1,
+              "total_game_points": 69.0
             },
             {
               "order": 2,
               "hks_no": "35250",
               "name": "Hong Ming Chit",
               "ranking": "0",
-              "points": 18.0,
+              "points": 15.0,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 1,
-              "lost": 0,
-              "total_game_points": 18.0
+              "lost": 1,
+              "total_game_points": 30.0
             },
             {
               "order": 3,
@@ -1026,12 +1026,12 @@
               "hks_no": "35471",
               "name": "Wong Chi Chi",
               "ranking": "0",
-              "points": 21.0,
+              "points": 19.5,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 21.0
+              "total_game_points": 39.0
             },
             {
               "order": 5,
@@ -1062,12 +1062,12 @@
               "hks_no": "36528",
               "name": "Chow Man Kit Maxwell",
               "ranking": "0",
-              "points": null,
+              "points": 3.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 3.0
             },
             {
               "order": 8,
@@ -1086,12 +1086,12 @@
               "hks_no": "35467",
               "name": "Lau Yuk Yee",
               "ranking": "0",
-              "points": 18.0,
+              "points": 10.5,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 1,
-              "lost": 0,
-              "total_game_points": 18.0
+              "lost": 1,
+              "total_game_points": 21.0
             },
             {
               "order": 10,
@@ -1538,60 +1538,60 @@
               "hks_no": "36922",
               "name": "Yim Tsz Kin",
               "ranking": "0",
-              "points": 27.0,
+              "points": 25.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 2,
+              "games_played": 3,
+              "won": 3,
               "lost": 0,
-              "total_game_points": 54.0
+              "total_game_points": 75.0
             },
             {
               "order": 2,
               "hks_no": "35010",
               "name": "Chou Kowk Wai",
               "ranking": "0",
-              "points": 24.0,
+              "points": 23.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 2,
+              "games_played": 3,
+              "won": 3,
               "lost": 0,
-              "total_game_points": 48.0
+              "total_game_points": 69.0
             },
             {
               "order": 3,
               "hks_no": "35443",
               "name": "Chiu Ho Ying",
               "ranking": "0",
-              "points": 18.0,
+              "points": 13.5,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 1,
-              "lost": 0,
-              "total_game_points": 18.0
+              "lost": 1,
+              "total_game_points": 27.0
             },
             {
               "order": 4,
               "hks_no": "35315",
               "name": "Chow Hoi Ying",
               "ranking": "0",
-              "points": 6.0,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 0,
+              "games_played": 2,
+              "won": 1,
               "lost": 1,
-              "total_game_points": 6.0
+              "total_game_points": 24.0
             },
             {
               "order": 5,
               "hks_no": "31798",
               "name": "Lam Sin Jau Silvia",
               "ranking": "0",
-              "points": null,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
-              "won": 0,
+              "games_played": 1,
+              "won": 1,
               "lost": 0,
-              "total_game_points": 0.0
+              "total_game_points": 12.0
             },
             {
               "order": 6,
