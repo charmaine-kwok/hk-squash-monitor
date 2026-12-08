@@ -534,8 +534,12 @@
     "Squashathon Ladies": {
       "32610": {
         "name": "Chung Wing Yin",
-        "average": 19.5,
-        "matches_played": 2
+        "average": 17.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 51.0,
+        "won": 1,
+        "lost": 2
       },
       "31848": {
         "name": "Yuen Wai Ting",
@@ -549,13 +553,21 @@
       },
       "30714": {
         "name": "Tsang Ka Lei Carrie",
-        "average": 11.0,
-        "matches_played": 3
+        "average": 9.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 39.0,
+        "won": 1,
+        "lost": 3
       },
       "35854": {
         "name": "Wong Chor Wai",
-        "average": 6.0,
-        "matches_played": 3
+        "average": 5.25,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 21.0,
+        "won": 0,
+        "lost": 4
       },
       "35085": {
         "name": "Cheung Diana",
@@ -564,8 +576,12 @@
       },
       "29533": {
         "name": "Cheung Hoi Suen",
-        "average": 12.0,
-        "matches_played": 1
+        "average": 10.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 21.0,
+        "won": 0,
+        "lost": 2
       }
     },
     "Kwai Tsing District Squash Club L4": {
@@ -595,35 +611,39 @@
       },
       "35471": {
         "name": "Wong Chi Chi",
-        "average": 10.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 30.0,
+        "average": 10.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 42.0,
         "won": 0,
-        "lost": 3
+        "lost": 4
       },
       "29719": {
         "name": "Chung Wai Ting",
-        "average": 16.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 33.0,
+        "average": 14.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 42.0,
         "won": 2,
-        "lost": 0
+        "lost": 1
       },
       "35467": {
         "name": "Lau Yuk Yee",
         "average": 6.0,
-        "matches_played": 1
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 12.0,
+        "won": 0,
+        "lost": 2
       },
       "35271": {
         "name": "Lam Lai Kuen",
         "average": 3.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 3.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 6.0,
         "won": 0,
-        "lost": 1
+        "lost": 2
       }
     },
     "Hong Kong Cricket Club L4": {
@@ -739,13 +759,21 @@
     "Hong Kong Football Club L4A": {
       "33819": {
         "name": "Chui Jennifer",
-        "average": 19.5,
-        "matches_played": 4
+        "average": 21.0,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 105.0,
+        "won": 3,
+        "lost": 2
       },
       "34134": {
         "name": "Law Tsz Ting",
-        "average": 18.0,
-        "matches_played": 5
+        "average": 18.5,
+        "matches_played": 6,
+        "published_games_played": 6,
+        "total_game_points": 111.0,
+        "won": 4,
+        "lost": 2
       },
       "34651": {
         "name": "Ho Suet Ying",
@@ -759,13 +787,21 @@
       },
       "34138": {
         "name": "Fong Chui Ping",
-        "average": 9.0,
-        "matches_played": 1
+        "average": 13.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 27.0,
+        "won": 1,
+        "lost": 1
       },
       "35352": {
         "name": "Yu Bella",
-        "average": 25.0,
-        "matches_played": 3
+        "average": 24.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 99.0,
+        "won": 4,
+        "lost": 0
       },
       "33757": {
         "name": "Ooi Hui Hoon",
@@ -818,8 +854,12 @@
     "JESSICA L4": {
       "34327": {
         "name": "Cai Yuxi Serena",
-        "average": 22.8,
-        "matches_played": 5
+        "average": 23.5,
+        "matches_played": 6,
+        "published_games_played": 6,
+        "total_game_points": 141.0,
+        "won": 5,
+        "lost": 1
       },
       "34354": {
         "name": "Lam Ngo Sze Osee",
@@ -829,7 +869,11 @@
       "34206": {
         "name": "Chiu Yuet Yi",
         "average": 18.0,
-        "matches_played": 4
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 90.0,
+        "won": 5,
+        "lost": 0
       },
       "34848": {
         "name": "Guttendorf Zoe",
@@ -838,13 +882,21 @@
       },
       "35075": {
         "name": "Yeung Hei Lo Keiko",
-        "average": 22.0,
-        "matches_played": 3
+        "average": 22.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 90.0,
+        "won": 4,
+        "lost": 0
       },
       "34012": {
         "name": "Pun Zhe Qiao Kimi",
-        "average": 18.0,
-        "matches_played": 4
+        "average": 18.6,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 93.0,
+        "won": 4,
+        "lost": 1
       }
     },
     "JESSICA L4 Mochis": {
