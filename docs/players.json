@@ -1711,60 +1711,60 @@
               "hks_no": "35363",
               "name": "Chiu Ho Yin",
               "ranking": "0",
-              "points": null,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 5,
               "hks_no": "35846",
               "name": "Chan Yui Ching Kayden",
               "ranking": "0",
-              "points": 12.0,
+              "points": 14.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 1,
+              "games_played": 3,
+              "won": 2,
               "lost": 1,
-              "total_game_points": 24.0
+              "total_game_points": 42.0
             },
             {
               "order": 6,
               "hks_no": "35847",
               "name": "Hon Sung Tak",
               "ranking": "0",
-              "points": null,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 7,
               "hks_no": "35372",
               "name": "Yang Zi Kang",
               "ranking": "0",
-              "points": 9.0,
+              "points": 11.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 1,
+              "games_played": 3,
+              "won": 2,
               "lost": 1,
-              "total_game_points": 18.0
+              "total_game_points": 33.0
             },
             {
               "order": 8,
               "hks_no": "36133",
               "name": "Chen Yongzhen",
               "ranking": "0",
-              "points": null,
+              "points": 6.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 6.0
             }
           ]
         },
@@ -1788,12 +1788,12 @@
               "hks_no": "26010",
               "name": "Chiu Yee Lai",
               "ranking": "0",
-              "points": 24.0,
+              "points": 20.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 2,
-              "lost": 0,
-              "total_game_points": 48.0
+              "lost": 1,
+              "total_game_points": 60.0
             },
             {
               "order": 3,
@@ -1802,34 +1802,34 @@
               "ranking": "0",
               "points": 24.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 24.0
+              "total_game_points": 48.0
             },
             {
               "order": 4,
               "hks_no": "33164",
               "name": "Leung Hing Chung",
               "ranking": "0",
-              "points": 19.5,
+              "points": 16.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 2,
-              "lost": 0,
-              "total_game_points": 39.0
+              "lost": 1,
+              "total_game_points": 48.0
             },
             {
               "order": 5,
               "hks_no": "33418",
               "name": "Lo Wing Yan",
               "ranking": "0",
-              "points": 18.0,
+              "points": 15.0,
               "overall_rank": null,
-              "games_played": 2,
+              "games_played": 3,
               "won": 2,
-              "lost": 0,
-              "total_game_points": 36.0
+              "lost": 1,
+              "total_game_points": 45.0
             },
             {
               "order": 6,
@@ -1872,12 +1872,12 @@
               "hks_no": "26724",
               "name": "Chiu Yi Hing",
               "ranking": "0",
-              "points": null,
+              "points": 6.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 6.0
             },
             {
               "order": 10,
@@ -1949,36 +1949,36 @@
               "hks_no": "34884",
               "name": "Yeoh Shu Ting Alexandra",
               "ranking": "0",
-              "points": 9.0,
+              "points": 18.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 0,
+              "games_played": 2,
+              "won": 1,
               "lost": 1,
-              "total_game_points": 9.0
+              "total_game_points": 36.0
             },
             {
               "order": 5,
               "hks_no": "35000",
               "name": "Leekha Reyansh",
               "ranking": "0",
-              "points": 3.0,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 0,
+              "games_played": 2,
+              "won": 1,
               "lost": 1,
-              "total_game_points": 3.0
+              "total_game_points": 24.0
             },
             {
               "order": 6,
               "hks_no": "34788",
               "name": "Carlsson Rosa",
               "ranking": "0",
-              "points": 12.0,
+              "points": 16.5,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 0,
+              "games_played": 2,
+              "won": 1,
               "lost": 1,
-              "total_game_points": 12.0
+              "total_game_points": 33.0
             },
             {
               "order": 7,
@@ -2050,24 +2050,24 @@
               "hks_no": "35828",
               "name": "Lai Long Kin",
               "ranking": "0",
-              "points": 12.0,
+              "points": 19.5,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 0,
+              "games_played": 2,
+              "won": 1,
               "lost": 1,
-              "total_game_points": 12.0
+              "total_game_points": 39.0
             },
             {
               "order": 2,
               "hks_no": "35223",
               "name": "Cheung Chi Yiu",
               "ranking": "0",
-              "points": null,
+              "points": 9.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 9.0
             },
             {
               "order": 3,
@@ -2076,10 +2076,10 @@
               "ranking": "0",
               "points": 18.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 1,
+              "games_played": 3,
+              "won": 2,
               "lost": 1,
-              "total_game_points": 36.0
+              "total_game_points": 54.0
             },
             {
               "order": 4,
@@ -2110,24 +2110,24 @@
               "hks_no": "35351",
               "name": "Lai Man Po",
               "ranking": "0",
-              "points": 24.0,
+              "points": 18.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 24.0
+              "total_game_points": 36.0
             },
             {
               "order": 7,
               "hks_no": "36219",
               "name": "Law Sheung Chit",
               "ranking": "0",
-              "points": 12.0,
+              "points": 10.5,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 12.0
+              "total_game_points": 21.0
             },
             {
               "order": 8,

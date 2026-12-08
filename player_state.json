@@ -123,12 +123,20 @@
       "35827": {
         "name": "Lau Man Kit",
         "average": 18.0,
-        "matches_played": 2
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 54.0,
+        "won": 2,
+        "lost": 1
       },
       "35351": {
         "name": "Lai Man Po",
-        "average": 24.0,
-        "matches_played": 1
+        "average": 18.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 36.0,
+        "won": 2,
+        "lost": 0
       },
       "34708": {
         "name": "Cheng Ho Yan",
@@ -147,8 +155,12 @@
       },
       "35828": {
         "name": "Lai Long Kin",
-        "average": 12.0,
-        "matches_played": 1
+        "average": 19.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 39.0,
+        "won": 1,
+        "lost": 1
       },
       "32865": {
         "name": "Ng Dick Hei",
@@ -157,8 +169,21 @@
       },
       "36219": {
         "name": "Law Sheung Chit",
-        "average": 12.0,
-        "matches_played": 1
+        "average": 10.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 21.0,
+        "won": 2,
+        "lost": 0
+      },
+      "35223": {
+        "name": "Cheung Chi Yiu",
+        "average": 9.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 9.0,
+        "won": 0,
+        "lost": 1
       }
     },
     "French Boast Club": {
@@ -221,8 +246,12 @@
       },
       "35000": {
         "name": "Leekha Reyansh",
-        "average": 3.0,
-        "matches_played": 1
+        "average": 12.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 24.0,
+        "won": 1,
+        "lost": 1
       },
       "36575": {
         "name": "Kim Justin",
@@ -231,13 +260,21 @@
       },
       "34884": {
         "name": "Yeoh Shu Ting Alexandra",
-        "average": 9.0,
-        "matches_played": 1
+        "average": 18.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 36.0,
+        "won": 1,
+        "lost": 1
       },
       "34788": {
         "name": "Carlsson Rosa",
-        "average": 12.0,
-        "matches_played": 1
+        "average": 16.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 33.0,
+        "won": 1,
+        "lost": 1
       },
       "36586": {
         "name": "Kim Irene",
@@ -248,18 +285,30 @@
     "North District Sports Association 3": {
       "26010": {
         "name": "Chiu Yee Lai",
-        "average": 24.0,
-        "matches_played": 2
+        "average": 20.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 60.0,
+        "won": 2,
+        "lost": 1
       },
       "33164": {
         "name": "Leung Hing Chung",
-        "average": 19.5,
-        "matches_played": 2
+        "average": 16.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 48.0,
+        "won": 2,
+        "lost": 1
       },
       "33418": {
         "name": "Lo Wing Yan",
-        "average": 18.0,
-        "matches_played": 2
+        "average": 15.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 45.0,
+        "won": 2,
+        "lost": 1
       },
       "36553": {
         "name": "Deng Hui Ru",
@@ -274,12 +323,25 @@
       "31501": {
         "name": "Lam Shun Yan",
         "average": 24.0,
-        "matches_played": 1
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 48.0,
+        "won": 2,
+        "lost": 0
       },
       "36554": {
         "name": "Chen Shuai Yun",
         "average": 15.0,
         "matches_played": 1
+      },
+      "26724": {
+        "name": "Chiu Yi Hing",
+        "average": 6.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 6.0,
+        "won": 0,
+        "lost": 1
       }
     },
     "Kwai Tsing District Squash Club D15": {
@@ -370,20 +432,20 @@
       },
       "35846": {
         "name": "Chan Yui Ching Kayden",
-        "average": 12.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 24.0,
-        "won": 1,
+        "average": 14.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 42.0,
+        "won": 2,
         "lost": 1
       },
       "35372": {
         "name": "Yang Zi Kang",
-        "average": 9.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 18.0,
-        "won": 1,
+        "average": 11.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 33.0,
+        "won": 2,
         "lost": 1
       }
     },
