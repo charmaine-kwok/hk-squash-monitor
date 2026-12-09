@@ -1234,6 +1234,70 @@
             "ranking": "0"
           }
         }
+      },
+      "2026-12-09": {
+        "players": {
+          "34414": {
+            "name": "Tang Tin Ming Helios",
+            "order": 1,
+            "ranking": "0"
+          },
+          "34867": {
+            "name": "Tang Yat Ming",
+            "order": 2,
+            "ranking": "0"
+          },
+          "35212": {
+            "name": "Dong Zi Yuan",
+            "order": 3,
+            "ranking": "0"
+          },
+          "34862": {
+            "name": "Chan Pak Ho Ryan",
+            "order": 4,
+            "ranking": "0"
+          },
+          "34418": {
+            "name": "Chan Yu Hin",
+            "order": 5,
+            "ranking": "0"
+          },
+          "35361": {
+            "name": "Lai Mei Wang",
+            "order": 6,
+            "ranking": "0"
+          },
+          "37188": {
+            "name": "Qiu Yi",
+            "order": 7,
+            "ranking": "0"
+          },
+          "35362": {
+            "name": "Chan Pak Ching Winky",
+            "order": 8,
+            "ranking": "0"
+          },
+          "35424": {
+            "name": "Lee Issac Yulang",
+            "order": 9,
+            "ranking": "0"
+          },
+          "34853": {
+            "name": "Lam Chak Him",
+            "order": 10,
+            "ranking": "0"
+          },
+          "35412": {
+            "name": "Li Yik Wai",
+            "order": 11,
+            "ranking": "0"
+          },
+          "37194": {
+            "name": "Cheng Hoi Him",
+            "order": 12,
+            "ranking": "0"
+          }
+        }
       }
     }
   }
