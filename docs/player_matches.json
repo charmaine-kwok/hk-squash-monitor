@@ -1840,6 +1840,53 @@
         }
       ],
       "notification_sent": true
+    },
+    "27/11/2026|Hong Kong Cricket Club L4 Rockettes|Hong Kong Football Club L4B|Hong Kong Cricket Club|19:00:00": {
+      "week": "week 6",
+      "date": "27/11/2026",
+      "team1": "Hong Kong Cricket Club L4 Rockettes",
+      "team2": "Hong Kong Football Club L4B",
+      "team_result": "2-2(3-0,0-3,0-3,WO)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "score": "3-0",
+          "player1": "Simmons Shirndre-Lee",
+          "player2": "Man Angela Pui Kei",
+          "status": "confirmed",
+          "player1_hks_no": "34672",
+          "player2_hks_no": "26243"
+        },
+        {
+          "position": 2,
+          "score": "0-3",
+          "player1": "Cooke Anna",
+          "player2": "Dua Jigyasa",
+          "status": "confirmed",
+          "player1_hks_no": "34107",
+          "player2_hks_no": "34108"
+        },
+        {
+          "position": 3,
+          "score": "0-3",
+          "player1": "Mak Wing Sze",
+          "player2": "Tsang Lorita Yau Ching",
+          "status": "confirmed",
+          "player1_hks_no": "34646",
+          "player2_hks_no": "26526"
+        },
+        {
+          "position": 4,
+          "score": "WO",
+          "player1": "Potter Kathryn Jane",
+          "player2": null,
+          "status": "confirmed",
+          "result_type": "concession",
+          "effective_score": "3-0",
+          "player1_hks_no": "37073"
+        }
+      ],
+      "notification_sent": false
     }
   }
 }

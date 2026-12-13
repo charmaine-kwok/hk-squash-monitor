@@ -1,20 +1,11 @@
 import json
-
-
 import os
-
-
 import re
-
-
 import requests
-
 
 from bs4 import BeautifulSoup
 
-
-from config import players_url
-
+from config import players_url, LEAGUES
 
 from datetime import datetime
 
@@ -29,6 +20,8 @@ PLAYER_MATCHES_FILE = "player_matches.json"
 
 PLAYER_STATE_FILE = "player_state.json"
 
+
+SPECIAL_RESULTS = {"CR", "WO"}
 
 # Official HK Squash divisional ranking points
 
@@ -79,15 +72,17 @@ POINTS_TABLE = {
 
 def audit_player_statistics(
     league_names=("L4", "D15B"),
+    player_matches=None,
+    published_by_league=None,
 ):
-    player_matches = load_json(PLAYER_MATCHES_FILE) or {}
+    player_matches = load_json(PLAYER_MATCHES_FILE) or {} if player_matches is None else player_matches
 
     mismatches = []
     checked = 0
 
     for league_name in league_names:
 
-        published_teams = get_players(league_name)
+        published_teams = get_players(league_name) if published_by_league is None else published_by_league[league_name]
 
         reconstructed = {}
 
@@ -109,10 +104,7 @@ def audit_player_statistics(
                 status = match.get("status")
                 result_type = match.get("result_type")
 
-                if status == "unresolved":
-                    continue
-
-                if status != "confirmed" and result_type != "concession":
+                if status not in ("confirmed", "unresolved") and result_type != "concession":
                     continue
 
                 position = match.get("position")
@@ -406,6 +398,8 @@ def audit_delta_matches(
     mismatch,
     expected,
 ):
+    if expected is None:
+        return False
     actual = get_audit_delta(mismatch)
 
     return (
@@ -416,156 +410,185 @@ def audit_delta_matches(
     )
 
 
-def repair_unresolved_from_audit(
-    league_names=("L4", "D15B"),
-    apply_changes=False,
-):
-    player_matches = load_json(PLAYER_MATCHES_FILE) or {}
+def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=False, current_results=None):
+    """Conservative repair: exact deltas, historical eligibility, unique assignment.
 
-    _, mismatches = audit_player_statistics(league_names)
+    Only repair teams whose missing appearances can all be explained by one
+    additional appearance per player. Multiple appearances and ambiguous
+    assignments are deliberately left for review. Never overwrite known IDs.
+    """
+    from copy import deepcopy
 
+    original = load_json(PLAYER_MATCHES_FILE) or {}
+    working = deepcopy(original)
+    results = load_json(RESULTS_FILE) if current_results is None else current_results
+    history = load_json(ROSTER_HISTORY_FILE)
+    published = {league: get_players(league) for league in league_names}
+    _, mismatches = audit_player_statistics(league_names, original, published)
     repairs = []
-
-    for league_name in league_names:
-
-        fixtures = player_matches.get(
-            league_name,
-            {},
-        )
-
-        for (
-            fixture_id,
-            fixture,
-        ) in fixtures.items():
-
-            team1 = fixture.get("team1")
-
-            team2 = fixture.get("team2")
-
-            for match in fixture.get(
-                "individual_matches",
-                [],
+    for league in league_names:
+        fixtures = working.setdefault(league, {})
+        source = results.get(league, {})
+        new_ids = set()
+        blocked = set()
+        slots_by_team = {}
+        for fid, live in source.items():
+            result = live.get("result")
+            if not result:
+                continue
+            teams = (live["team1"], live["team2"])
+            a, b = resolve_cr_scores(result)
+            if len(a) != LEAGUES[league]["positions"] or len(b) != len(a):
+                blocked.update(teams)
+                continue
+            if fid not in fixtures:
+                matches = []
+                for pos, (x, y) in enumerate(zip(a, b), 1):
+                    raw = x or y
+                    special = raw in SPECIAL_RESULTS
+                    record = {"position": pos, "score": raw, "player1": None, "player2": None, "status": "unresolved"}
+                    if special:
+                        record.update(result_type="concession", effective_score="3-0")
+                    matches.append(record)
+                fixtures[fid] = {
+                    "week": live.get("week", ""),
+                    "date": live.get("date"),
+                    "team1": teams[0],
+                    "team2": teams[1],
+                    "team_result": result,
+                    "individual_matches": matches,
+                    "notification_sent": False,
+                }
+                new_ids.add(fid)
+            fixture = fixtures[fid]
+            matches = fixture.get("individual_matches", [])
+            if (
+                fixture.get("team_result") != result
+                or len(matches) != len(a)
+                or {m.get("position") for m in matches} != set(range(1, len(a) + 1))
             ):
+                blocked.update(teams)
+                continue
+            if any(m.get("score") != (a[m["position"] - 1] or b[m["position"] - 1]) for m in matches):
+                blocked.update(teams)
+                continue
+            for side, scores in enumerate((a, b), 1):
+                team = teams[side - 1]
+                for m in matches:
+                    score = scores[m["position"] - 1]
+                    if score is None:
+                        if m.get(f"player{side}_hks_no"):
+                            blocked.add(team)
+                        continue
+                    if not m.get(f"player{side}_hks_no"):
+                        slots_by_team.setdefault(team, []).append((fid, m, side, score, fixture))
+        # A historical fixture absent from the source makes the deficit unreliable.
+        for fid, fixture in fixtures.items():
+            if fid not in source or not source[fid].get("result"):
+                blocked.update((fixture.get("team1"), fixture.get("team2")))
+        league_repairs = []
+        for team, slots in slots_by_team.items():
+            if team in blocked:
+                continue
+            deltas = [m for m in mismatches if m["league"] == league and m["team"] == team]
+            if len(deltas) != len(slots) or any(get_audit_delta(m)["played"] != 1 for m in deltas):
+                continue
+            options = []
+            rosters = {}
+            for fid, match, side, score, fixture in slots:
+                roster = get_historical_team_players(league, team, fixture.get("date"), published[league], history)
+                if roster is None:
+                    break
+                rosters[fid] = roster
+                key = f"player{side}_hks_no"
+                pos = match["position"]
+                fixed = [(m["position"], str(m[key])) for m in fixture["individual_matches"] if m.get(key)]
+                if any(h not in roster for _, h in fixed):
+                    break
+                expected = expected_player_delta(pos, "3-0" if score in SPECIAL_RESULTS else score)
+                candidates = []
+                for candidate in deltas:
+                    h = candidate["hks_no"]
+                    if h not in roster or not audit_delta_matches(candidate, expected):
+                        continue
+                    order = roster[h]["order"]
+                    if any(
+                        h == old
+                        or (p < pos and roster[old]["order"] >= order)
+                        or (p > pos and roster[old]["order"] <= order)
+                        for p, old in fixed
+                    ):
+                        continue
+                    candidates.append(candidate)
+                options.append(candidates)
+            if len(options) != len(slots) or not all(options):
+                continue
+            solutions = []
 
-                if match.get("status") != "unresolved":
-                    continue
-
-                # For now only repair
-                # normal played rubbers.
-                if match.get("result_type") == "concession":
-                    continue
-
-                position = match.get("position")
-
-                score = match.get("score")
-
-                if position not in POINTS_TABLE or not score or "-" not in score:
-                    continue
-
-                # -------------------
-                # Missing player 1
-                # -------------------
-
-                if not match.get("player1_hks_no"):
-
-                    expected = expected_player_delta(
-                        position,
-                        score,
-                    )
-
-                    candidates = [
-                        item
-                        for item in mismatches
-                        if (
-                            item["league"] == league_name
-                            and item["team"] == team1
-                            and audit_delta_matches(
-                                item,
-                                expected,
-                            )
+            def search(i, chosen, used):
+                if len(solutions) > 1:
+                    return
+                if i == len(slots):
+                    solutions.append(chosen[:])
+                    return
+                fid, match, side, _, _ = slots[i]
+                pos = match["position"]
+                for c in options[i]:
+                    h = c["hks_no"]
+                    if h in used:
+                        continue
+                    order = rosters[fid][h]["order"]
+                    if any(
+                        slots[j][0] == fid
+                        and (
+                            (slots[j][1]["position"] < pos and rosters[fid][old["hks_no"]]["order"] >= order)
+                            or (slots[j][1]["position"] > pos and rosters[fid][old["hks_no"]]["order"] <= order)
                         )
-                    ]
+                        for j, old in enumerate(chosen)
+                    ):
+                        continue
+                    search(i + 1, chosen + [c], used | {h})
 
-                    if len(candidates) == 1:
-                        candidate = candidates[0]
-
-                        repairs.append(
-                            {
-                                "league": league_name,
-                                "fixture": fixture_id,
-                                "position": position,
-                                "side": "player1",
-                                "name": candidate["name"],
-                                "hks_no": candidate["hks_no"],
-                            }
-                        )
-
-                        if apply_changes:
-                            match["player1"] = candidate["name"]
-
-                            match["player1_hks_no"] = candidate["hks_no"]
-
-                # -------------------
-                # Missing player 2
-                # -------------------
-
-                if not match.get("player2_hks_no"):
-
-                    player2_score = reverse_score(score)
-
-                    expected = expected_player_delta(
-                        position,
-                        player2_score,
-                    )
-
-                    candidates = [
-                        item
-                        for item in mismatches
-                        if (
-                            item["league"] == league_name
-                            and item["team"] == team2
-                            and audit_delta_matches(
-                                item,
-                                expected,
-                            )
-                        )
-                    ]
-
-                    if len(candidates) == 1:
-                        candidate = candidates[0]
-
-                        repairs.append(
-                            {
-                                "league": league_name,
-                                "fixture": fixture_id,
-                                "position": position,
-                                "side": "player2",
-                                "name": candidate["name"],
-                                "hks_no": candidate["hks_no"],
-                            }
-                        )
-
-                        if apply_changes:
-                            match["player2"] = candidate["name"]
-
-                            match["player2_hks_no"] = candidate["hks_no"]
-
-                if apply_changes and match.get("player1_hks_no") and match.get("player2_hks_no"):
-                    match["status"] = "confirmed"
-
+            search(0, [], set())
+            if len(solutions) != 1:
+                continue
+            for (fid, match, side, _, _), c in zip(slots, solutions[0]):
+                match[f"player{side}"] = c["name"]
+                match[f"player{side}_hks_no"] = c["hks_no"]
+                league_repairs.append(
+                    {
+                        "league": league,
+                        "fixture": fid,
+                        "position": match["position"],
+                        "side": f"player{side}",
+                        "name": c["name"],
+                        "hks_no": c["hks_no"],
+                    }
+                )
+        for fid, fixture in list(fixtures.items()):
+            for m in fixture.get("individual_matches", []):
+                if m.get("status") == "unresolved" and (
+                    bool(m.get("player1_hks_no")) + bool(m.get("player2_hks_no"))
+                    == (1 if m.get("result_type") == "concession" else 2)
+                ):
+                    m["status"] = "confirmed"
+            if fid in new_ids and fixture_has_unresolved(fixture):
+                del fixtures[fid]
+        repairs.extend(r for r in league_repairs if r["fixture"] in fixtures)
+    # Validate against the same ranking snapshot: no new or worsened discrepancies.
+    _, after = audit_player_statistics(league_names, working, published)
+    before_map = {(m["league"], m["team"], m["hks_no"]): get_audit_delta(m) for m in mismatches}
+    for m in after:
+        key = (m["league"], m["team"], m["hks_no"])
+        delta = get_audit_delta(m)
+        if key not in before_map or any(abs(v) > abs(before_map[key][k]) + 0.01 for k, v in delta.items()):
+            print("Audit repair aborted: proposed changes worsen ranking discrepancies.")
+            return []
     if apply_changes and repairs:
-        save_json(
-            PLAYER_MATCHES_FILE,
-            player_matches,
-        )
-
-        save_json(
-            "docs/player_matches.json",
-            player_matches,
-        )
-
-        rebuild_and_save_player_state()
-
+        save_json(PLAYER_MATCHES_FILE, working)
+        os.makedirs("docs", exist_ok=True)
+        save_json("docs/player_matches.json", working)
+        save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(working))
     return repairs
 
 
@@ -1217,7 +1240,7 @@ def reverse_score(score):
 
         return None
 
-    if score == "CR":
+    if score in SPECIAL_RESULTS:
 
         return None
 
@@ -1234,117 +1257,22 @@ def reverse_score(score):
 
 
 def resolve_cr_scores(result):
-    """
-    Convert the result into separate score lists for team1 and team2.
-    ``CR`` by itself does not identify which side conceded. Infer the
-    concession winner from the overall team score and the non-CR matches.
-    The winning side receives "CR" and the conceding side receives
-    None for that position.
-    """
-
+    """Split CR/WO scores; refuse ambiguous special-result directions."""
     scores = extract_individual_scores(result)
-
-    if not scores:
-
+    if not scores or any(x not in POINTS_TABLE[1] and x not in SPECIAL_RESULTS for x in scores):
         return [], []
-
-    team_score_text = result.split("(", 1)[0].strip()
-
     try:
-
-        team1_total, team2_total = [int(value.strip()) for value in team_score_text.split("-", 1)]
-
+        a, b = map(int, result.split("(", 1)[0].strip().split("-"))
     except (TypeError, ValueError):
-
         return [], []
-
-    team1_known_wins = 0
-
-    team2_known_wins = 0
-
-    for score in scores:
-
-        if score == "CR":
-
-            continue
-
-        if "-" not in score:
-
-            continue
-
-        try:
-
-            left, right = [int(value.strip()) for value in score.split("-", 1)]
-
-        except ValueError:
-
-            continue
-
-        if left > right:
-
-            team1_known_wins += 1
-
-        elif right > left:
-
-            team2_known_wins += 1
-
-    team1_cr_wins = team1_total - team1_known_wins
-
-    team2_cr_wins = team2_total - team2_known_wins
-
-    cr_count = sum(1 for score in scores if score == "CR")
-
-    # Sanity check: all CR positions should be explained by the team score.
-
-    if team1_cr_wins < 0 or team2_cr_wins < 0 or team1_cr_wins + team2_cr_wins != cr_count:
-
+    a -= sum(x.startswith("3-") for x in scores)
+    b -= sum(x.endswith("-3") for x in scores)
+    if min(a, b) < 0 or a + b != sum(x in SPECIAL_RESULTS for x in scores) or (a and b):
         return [], []
-
-    scores1 = []
-
-    scores2 = []
-
-    team1_cr_remaining = team1_cr_wins
-
-    team2_cr_remaining = team2_cr_wins
-
-    for score in scores:
-
-        if score != "CR":
-
-            scores1.append(score)
-
-            scores2.append(reverse_score(score))
-
-            continue
-
-        if team1_cr_remaining > 0:
-
-            scores1.append("CR")
-
-            scores2.append(None)
-
-            team1_cr_remaining -= 1
-
-            continue
-
-        if team2_cr_remaining > 0:
-
-            scores1.append(None)
-
-            scores2.append("CR")
-
-            team2_cr_remaining -= 1
-
-            continue
-
-        # Should not be reached after the sanity check above.
-
-        scores1.append(None)
-
-        scores2.append(None)
-
-    return scores1, scores2
+    return (
+        [x if x not in SPECIAL_RESULTS or a else None for x in scores],
+        [reverse_score(x) if x not in SPECIAL_RESULTS else x if b else None for x in scores],
+    )
 
 
 def expected_average(
@@ -1377,7 +1305,7 @@ def build_candidates_for_position(
     if score is None:
         return []
 
-    effective_score = "3-0" if score == "CR" else score
+    effective_score = "3-0" if score in SPECIAL_RESULTS else score
 
     if position not in POINTS_TABLE or effective_score not in POINTS_TABLE[position]:
         return []
@@ -1410,10 +1338,9 @@ def build_candidates_for_position(
 
         published_games = player.get("games_played")
         previous_published_games = int(
-            old_player.get(
-                "published_games_played",
-                matches_played,
-            )
+            old_player.get("published_games_played")
+            if old_player.get("published_games_played") is not None
+            else matches_played
         )
 
         games_delta = None
@@ -1897,13 +1824,13 @@ def reconstruct_fixture(
 
         # --------------------
 
-        if score1 == "CR" or score2 == "CR":
+        if score1 in SPECIAL_RESULTS or score2 in SPECIAL_RESULTS:
 
-            team1_won_cr = score1 == "CR"
+            team1_won_cr = score1 in SPECIAL_RESULTS
 
             record = {
                 "position": position,
-                "score": "CR",
+                "score": score1 if team1_won_cr else score2,
                 "effective_score": "3-0",
                 "result_type": "concession",
             }
@@ -2809,179 +2736,53 @@ def bootstrap_week_1():
     print(f"Saved " f"{len(reconstructed)} " f"fixture records.")
 
 
-def rebuild_player_state_from_matches(
-    player_matches,
-):
-    """
-    Rebuild player_state.json entirely from
-    confirmed fixtures in player_matches.json.
-
-    player_matches.json is treated as the
-    source of truth.
-    """
-
-    rebuilt = {}
-
-    def add_player_result(
-        league_name,
-        team_name,
-        hks_no,
-        player_name,
-        match_points,
-    ):
-        if not hks_no:
-            return
-
-        rebuilt.setdefault(
-            league_name,
-            {},
-        )
-
-        rebuilt[league_name].setdefault(
-            team_name,
-            {},
-        )
-
-        team_state = rebuilt[league_name][team_name]
-
-        player_state = team_state.setdefault(
-            str(hks_no),
-            {
-                "name": player_name,
-                "total_points": 0.0,
-                "matches_played": 0,
-            },
-        )
-
-        player_state["total_points"] += float(match_points)
-
-        player_state["matches_played"] += 1
-
-    for (
-        league_name,
-        fixtures,
-    ) in player_matches.items():
-
-        sorted_fixtures = sorted(
-            fixtures.values(),
-            key=lambda fixture: (normalise_date(fixture.get("date")) or "9999-99-99"),
-        )
-
-        for fixture in sorted_fixtures:
-            team1 = fixture.get("team1")
-            team2 = fixture.get("team2")
-
-            for match in fixture.get(
-                "individual_matches",
-                [],
-            ):
-                position = match.get("position")
-
-                if position not in POINTS_TABLE:
+def rebuild_player_state_from_matches(player_matches):
+    """Rebuild exact historical baselines, including known sides of partial rubbers."""
+    state = {}
+    for league, fixtures in player_matches.items():
+        for fixture in fixtures.values():
+            for match in fixture.get("individual_matches", []):
+                pos = match.get("position")
+                if pos not in POINTS_TABLE:
                     continue
-
-                result_type = match.get("result_type")
-
-                # -------------------------
-                # CONCESSION
-                # -------------------------
-                if result_type == "concession":
-                    if match.get("player1"):
-                        points = POINTS_TABLE[position]["3-0"]
-
-                        add_player_result(
-                            league_name,
-                            team1,
-                            match.get("player1_hks_no"),
-                            match.get("player1"),
-                            points,
+                special = match.get("result_type") == "concession"
+                for side in (1, 2):
+                    hks = match.get(f"player{side}_hks_no")
+                    if not hks:
+                        continue
+                    if special:
+                        if match.get(f"player{3-side}_hks_no"):
+                            continue
+                        score = "3-0"
+                    else:
+                        score = match.get("score")
+                        if side == 2:
+                            score = reverse_score(score)
+                    points = POINTS_TABLE[pos].get(score)
+                    if points is None:
+                        continue
+                    item = (
+                        state.setdefault(league, {})
+                        .setdefault(fixture[f"team{side}"], {})
+                        .setdefault(
+                            str(hks),
+                            {
+                                "name": match.get(f"player{side}"),
+                                "average": 0.0,
+                                "matches_played": 0,
+                                "published_games_played": 0,
+                                "total_game_points": 0.0,
+                                "won": 0,
+                                "lost": 0,
+                            },
                         )
-
-                    elif match.get("player2"):
-                        points = POINTS_TABLE[position]["3-0"]
-
-                        add_player_result(
-                            league_name,
-                            team2,
-                            match.get("player2_hks_no"),
-                            match.get("player2"),
-                            points,
-                        )
-
-                    continue
-
-                # -------------------------
-                # NORMAL MATCH
-                # -------------------------
-                score1 = match.get("score")
-
-                if not score1 or score1 not in POINTS_TABLE[position]:
-                    continue
-
-                score2 = reverse_score(score1)
-
-                player1 = match.get("player1")
-
-                player2 = match.get("player2")
-
-                if player1:
-                    add_player_result(
-                        league_name,
-                        team1,
-                        match.get("player1_hks_no"),
-                        player1,
-                        POINTS_TABLE[position][score1],
                     )
-
-                if player2 and score2 in POINTS_TABLE[position]:
-                    add_player_result(
-                        league_name,
-                        team2,
-                        match.get("player2_hks_no"),
-                        player2,
-                        POINTS_TABLE[position][score2],
-                    )
-
-    # Convert internal totals into the
-    # existing player_state.json format.
-    final_state = {}
-
-    for (
-        league_name,
-        teams,
-    ) in rebuilt.items():
-
-        final_state.setdefault(
-            league_name,
-            {},
-        )
-
-        for (
-            team_name,
-            players,
-        ) in teams.items():
-
-            final_state[league_name].setdefault(
-                team_name,
-                {},
-            )
-
-            for (
-                hks_no,
-                player,
-            ) in players.items():
-
-                matches_played = player["matches_played"]
-
-                average = player["total_points"] / matches_played
-
-                final_state[league_name][team_name][hks_no] = {
-                    "name": player["name"],
-                    "average": average,
-                    "matches_played": matches_played,
-                }
-
-    return final_state
+                    item["matches_played"] += 1
+                    item["published_games_played"] = item["matches_played"]
+                    item["total_game_points"] += points
+                    item["average"] = item["total_game_points"] / item["matches_played"]
+                    item["won" if score.startswith("3-") else "lost"] += 1
+    return state
 
 
 def rebuild_and_save_player_state():
@@ -3166,14 +2967,14 @@ def audit_and_reopen_corrections(
                             side = 2
 
                             if match.get("result_type") == "concession":
-                                score = "CR"
+                                score = match.get("score")
                             else:
                                 score = reverse_score(match.get("score"))
 
                         if side is None or not score:
                             continue
 
-                        effective_score = "3-0" if score == "CR" else score
+                        effective_score = "3-0" if score in SPECIAL_RESULTS else score
 
                         if effective_score not in POINTS_TABLE[position]:
                             continue

@@ -18,6 +18,8 @@ from player_matches import (
 )
 
 RESULTS_FILE = "results.json"
+PLAYER_MATCHES_FILE = "player_matches.json"
+VALID_SCORES = {"3-0", "3-1", "3-2", "2-3", "1-3", "0-3", "CR", "WO"}
 
 load_dotenv()
 
@@ -27,9 +29,29 @@ BOT_COMMAND = os.getenv("BOT_COMMAND", "")
 
 
 def run_audit_fix():
+    # Verify the live result snapshot before making any historical repairs.
+    stored = load_previous_results()
+    live = {league: get_matches(results_url(league)) for league in LEAGUES}
+    for league, fixtures in live.items():
+        if not fixtures:
+            message = f"⚠️ Audit repair aborted: no live fixtures for {league}."
+            print(message)
+            send_telegram_message(message)
+            return
+        live_completed = {fid: m["result"] for fid, m in fixtures.items() if m.get("result")}
+        stored_completed = {fid: m["result"] for fid, m in stored.get(league, {}).items() if m.get("result")}
+        if live_completed != stored_completed or any(
+            not validate_team_result(league, result)[0] for result in live_completed.values()
+        ):
+            message = f"⚠️ Audit repair aborted: {league} results are invalid or out of sync. Run /audit and /checkscore first."
+            print(message)
+            send_telegram_message(message)
+            return
+
     repairs = repair_unresolved_from_audit(
-        ("L4", "D15B"),
+        tuple(LEAGUES),
         apply_changes=True,
+        current_results=live,
     )
 
     if not repairs:
@@ -79,13 +101,27 @@ def validate_team_result(
             "Invalid result format",
         )
 
-    scores = [score.strip() for score in team_result[start + 1 : end].split(",") if score.strip()]
+    scores = [score.strip() for score in team_result[start + 1 : end].split(",")]
 
     if len(scores) != expected:
         return (
             False,
             f"Expected {expected} " f"rubbers but received " f"{len(scores)}",
         )
+
+    if any(score not in VALID_SCORES for score in scores):
+        return False, "Unknown or empty individual score"
+
+    try:
+        left, right = map(int, team_result[:start].strip().split("-"))
+    except ValueError:
+        return False, "Invalid team score"
+
+    wins1 = sum(score.startswith("3-") for score in scores)
+    wins2 = sum(score.endswith("-3") for score in scores)
+    special = sum(score in {"CR", "WO"} for score in scores)
+    if left < wins1 or right < wins2 or left + right != expected or left - wins1 + right - wins2 != special:
+        return False, "Team score does not match individual scores"
 
     return True, None
 
@@ -379,16 +415,16 @@ def add_individual_matches_to_message(
 
         result_type = match.get("result_type")
 
-        if result_type == "concession":
+        if result_type == "concession" or score in {"CR", "WO"}:
 
             if player1 and not player2:
-                message += f"\n{position}. " f"{player1} vs " f"No opponent — " f"CR (3-0)"
+                message += f"\n{position}. " f"{player1} vs " f"No opponent — " f"{score} (3-0)"
 
             elif player2 and not player1:
-                message += f"\n{position}. " f"No opponent vs " f"{player2} — " f"CR (0-3)"
+                message += f"\n{position}. " f"No opponent vs " f"{player2} — " f"{score} (0-3)"
 
             else:
-                message += f"\n{position}. " f"Players unresolved — CR"
+                message += f"\n{position}. " f"Players unresolved — {score}"
 
             continue
 
@@ -425,7 +461,14 @@ def run_audit():
         print(f"Division {league_name}: " f"{len(matches)} fixture(s)")
 
     stored_results = load_previous_results()
+    if os.path.exists(PLAYER_MATCHES_FILE):
+        with open(PLAYER_MATCHES_FILE, encoding="utf-8") as file:
+            stored_player_matches = json.load(file)
+    else:
+        stored_player_matches = {}
 
+    missing_fixtures = []
+    stale_fixtures = []
     result_mismatches = []
     invalid_results = []
 
@@ -467,6 +510,12 @@ def run_audit():
                 )
 
                 continue
+
+            player_fixture = stored_player_matches.get(league_name, {}).get(match_id)
+            if player_fixture is None:
+                missing_fixtures.append((league_name, match_id, live_result))
+            elif player_fixture.get("team_result") != live_result:
+                stale_fixtures.append((league_name, match_id, live_result))
 
             stored_match = stored_league.get(match_id)
 
@@ -535,6 +584,16 @@ def run_audit():
                 ]
             )
 
+    lines.extend(["", "PLAYER FIXTURE SYNC"])
+    if not missing_fixtures and not stale_fixtures:
+        lines.append("✅ Completed fixtures have matching player records")
+    else:
+        for label, fixtures in (("Missing", missing_fixtures), ("Outdated", stale_fixtures)):
+            if fixtures:
+                lines.append(f"⚠️ {label} player fixtures: {len(fixtures)}")
+                for league, match_id, result in fixtures:
+                    lines.append(f"{league} | {match_id} | {result}")
+
     lines.extend(
         [
             "",
@@ -599,6 +658,15 @@ def main():
         print(f"Fetching Division " f"{league_name}...")
 
         matches = get_matches(url)
+
+        for match_id, match in matches.items():
+            if not match.get("result"):
+                continue
+            valid, reason = validate_team_result(league_name, match["result"])
+            if not valid:
+                print(f"⚠️ Invalid result ignored: {league_name} | {match_id} | {reason}")
+                old_result = previous_results.get(league_name, {}).get(match_id, {}).get("result", "")
+                match["result"] = old_result if old_result and validate_team_result(league_name, old_result)[0] else ""
 
         current_results[league_name] = matches
 
