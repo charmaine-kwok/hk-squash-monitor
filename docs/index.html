@@ -1492,7 +1492,7 @@
 
                     score = `
             <span class="cr">
-                CR
+                ${escapeHtml(match.score === "WO" ? "WO" : "CR")}
             </span>
 
             <span class="sub-score">
@@ -1514,7 +1514,7 @@
 
                     score = `
             <span class="cr">
-                CR
+                ${escapeHtml(match.score === "WO" ? "WO" : "CR")}
             </span>
 
             <span class="sub-score">
