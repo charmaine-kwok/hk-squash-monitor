@@ -1,11 +1,20 @@
 import json
+
+
 import os
+
+
 import re
+
+
 import requests
+
 
 from bs4 import BeautifulSoup
 
+
 from config import players_url, LEAGUES
+
 
 from datetime import datetime
 
@@ -410,6 +419,20 @@ def audit_delta_matches(
     )
 
 
+def order_compatible(position, order, score, other_position, other_order, other_score):
+    """Enforce ascending registered order within played or unplayed rubbers.
+
+    CR/WO winners did not play an opponent, so their positions do not
+    constrain the order of actually played rubbers. Keep ascending order
+    within each group and enforce unique membership separately.
+    """
+    if (score in SPECIAL_RESULTS) != (other_score in SPECIAL_RESULTS):
+        return True
+    if position == other_position:
+        return False
+    return (position < other_position) == (order < other_order) and order != other_order
+
+
 def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=False, current_results=None):
     """Conservative repair: exact deltas, historical eligibility, unique assignment.
 
@@ -502,8 +525,10 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                 rosters[fid] = roster
                 key = f"player{side}_hks_no"
                 pos = match["position"]
-                fixed = [(m["position"], str(m[key])) for m in fixture["individual_matches"] if m.get(key)]
-                if any(h not in roster for _, h in fixed):
+                fixed = [
+                    (m["position"], str(m[key]), m.get("score")) for m in fixture["individual_matches"] if m.get(key)
+                ]
+                if any(h not in roster for _, h, _ in fixed):
                     break
                 expected = expected_player_delta(pos, "3-0" if score in SPECIAL_RESULTS else score)
                 candidates = []
@@ -513,10 +538,8 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                         continue
                     order = roster[h]["order"]
                     if any(
-                        h == old
-                        or (p < pos and roster[old]["order"] >= order)
-                        or (p > pos and roster[old]["order"] <= order)
-                        for p, old in fixed
+                        h == old or not order_compatible(pos, order, score, p, roster[old]["order"], fixed_score)
+                        for p, old, fixed_score in fixed
                     ):
                         continue
                     candidates.append(candidate)
@@ -531,7 +554,7 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                 if i == len(slots):
                     solutions.append(chosen[:])
                     return
-                fid, match, side, _, _ = slots[i]
+                fid, match, side, score, _ = slots[i]
                 pos = match["position"]
                 for c in options[i]:
                     h = c["hks_no"]
@@ -540,9 +563,13 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                     order = rosters[fid][h]["order"]
                     if any(
                         slots[j][0] == fid
-                        and (
-                            (slots[j][1]["position"] < pos and rosters[fid][old["hks_no"]]["order"] >= order)
-                            or (slots[j][1]["position"] > pos and rosters[fid][old["hks_no"]]["order"] <= order)
+                        and not order_compatible(
+                            pos,
+                            order,
+                            score,
+                            slots[j][1]["position"],
+                            rosters[fid][old["hks_no"]]["order"],
+                            slots[j][3],
                         )
                         for j, old in enumerate(chosen)
                     ):
@@ -1619,7 +1646,12 @@ def solve_team_lineup(
 
             # as playing position increases.
 
-            if player["order"] <= last_order:
+            if any(
+                not order_compatible(
+                    position, player["order"], scores[position - 1], old_pos, old["order"], scores[old_pos - 1]
+                )
+                for old_pos, old in chosen.items()
+            ):
 
                 continue
 
@@ -2193,13 +2225,9 @@ def solve_missing_positions(
 
                 fixed_order = fixed_player["order"]
 
-                if fixed_position < position and fixed_order >= order:
-
-                    valid = False
-
-                    break
-
-                if fixed_position > position and fixed_order <= order:
+                if not order_compatible(
+                    position, order, scores[position - 1], fixed_position, fixed_order, scores[fixed_position - 1]
+                ):
 
                     valid = False
 
@@ -2310,13 +2338,9 @@ def solve_missing_positions(
 
                 chosen_order = chosen_player["order"]
 
-                if chosen_position < position and chosen_order >= order:
-
-                    valid = False
-
-                    break
-
-                if chosen_position > position and chosen_order <= order:
+                if not order_compatible(
+                    position, order, scores[position - 1], chosen_position, chosen_order, scores[chosen_position - 1]
+                ):
 
                     valid = False
 

@@ -675,27 +675,30 @@
       "individual_matches": [
         {
           "position": 1,
-          "player1": null,
+          "player1": "Chiu Ho Yin",
           "player2": "Yeoh Shu Ting Alexandra",
           "score": "0-3",
-          "status": "unresolved",
-          "player2_hks_no": "34884"
+          "status": "confirmed",
+          "player2_hks_no": "34884",
+          "player1_hks_no": "35363"
         },
         {
           "position": 2,
-          "player1": null,
+          "player1": "Hon Sung Tak",
           "player2": "Leekha Reyansh",
           "score": "1-3",
-          "status": "unresolved",
-          "player2_hks_no": "35000"
+          "status": "confirmed",
+          "player2_hks_no": "35000",
+          "player1_hks_no": "35847"
         },
         {
           "position": 3,
-          "player1": null,
+          "player1": "Chen Yongzhen",
           "player2": "Carlsson Rosa",
           "score": "0-3",
-          "status": "unresolved",
-          "player2_hks_no": "34788"
+          "status": "confirmed",
+          "player2_hks_no": "34788",
+          "player1_hks_no": "36133"
         },
         {
           "position": 4,
