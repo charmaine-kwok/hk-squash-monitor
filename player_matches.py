@@ -419,18 +419,316 @@ def audit_delta_matches(
     )
 
 
-def order_compatible(position, order, score, other_position, other_order, other_score):
-    """Enforce ascending registered order within played or unplayed rubbers.
+def audit_lineup_order(player_matches=None, roster_history=None, league_names=("L4", "D15B")):
+    """Check every named player, including CR/WO winners, against the historical roster."""
+    if player_matches is None:
+        player_matches = load_json(PLAYER_MATCHES_FILE)
+    if roster_history is None:
+        roster_history = load_json(ROSTER_HISTORY_FILE)
+    issues = []
+    for league in league_names:
+        for fid, fixture in player_matches.get(league, {}).items():
+            date = normalise_date(fixture.get("date"))
+            for side in (1, 2):
+                team = fixture.get(f"team{side}")
+                named = [
+                    m
+                    for m in fixture.get("individual_matches", [])
+                    if m.get(f"player{side}") or m.get(f"player{side}_hks_no")
+                ]
+                if not named:
+                    continue
+                snapshots = roster_history.get(league, {}).get(team, {})
+                dates = [d for d in snapshots if date and d <= date]
+                roster = snapshots[max(dates)].get("players", {}) if dates else {}
+                seq = []
+                unknown = []
+                for match in sorted(named, key=lambda m: m["position"]):
+                    hks = match.get(f"player{side}_hks_no")
+                    name = match.get(f"player{side}")
+                    registered = roster.get(str(hks)) if hks else None
+                    if registered is None and not hks and name:
+                        candidates = [(h, p) for h, p in roster.items() if p.get("name") == name]
+                        if len(candidates) == 1:
+                            hks, registered = candidates[0]
+                    if registered is None or not isinstance(registered.get("order"), int):
+                        unknown.append(f"P{match['position']} {name or hks}")
+                        continue
+                    seq.append((match["position"], registered["order"], str(hks)))
+                order = [x[1] for x in seq]
+                ids = [x[2] for x in seq]
+                base = {
+                    "league": league,
+                    "fixture": fid,
+                    "team": team,
+                    "side": side,
+                    "orders": order,
+                    "roster_date": max(dates) if dates else None,
+                }
+                if any(a >= b for a, b in zip(order, order[1:])) or len(ids) != len(set(ids)):
+                    issues.append(
+                        {
+                            **base,
+                            "kind": "violation",
+                            "reason": "Named players are not in strictly ascending registered order",
+                        }
+                    )
+                if unknown:
+                    issues.append(
+                        {
+                            **base,
+                            "kind": "unverified",
+                            "reason": "Historical roster/order unavailable for " + ", ".join(unknown),
+                        }
+                    )
+    return issues
 
-    CR/WO winners did not play an opponent, so their positions do not
-    constrain the order of actually played rubbers. Keep ascending order
-    within each group and enforce unique membership separately.
+
+def reopen_invalid_lineups(league_names=("L4", "D15B"), apply_changes=False):
+    """Explicit, reversible quarantine; never guess a replacement for an invalid lineup."""
+    data = load_json(PLAYER_MATCHES_FILE)
+    issues = [i for i in audit_lineup_order(data, league_names=league_names) if i["kind"] == "violation"]
+    if not apply_changes or not issues:
+        return issues
+    # Backup all original files before changing anything; exclusive creation avoids overwriting a backup.
+    from shutil import copy2
+    from tempfile import mkdtemp
+
+    backup = mkdtemp(prefix="lineup-review-backup-", dir=".")
+    for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, "docs/player_matches.json"):
+        if os.path.exists(path):
+            copy2(path, os.path.join(backup, path.replace("/", "_")))
+    for issue in issues:
+        fixture = data[issue["league"]][issue["fixture"]]
+        side = issue["side"]
+        review = fixture.setdefault("lineup_review", [])
+        if side not in review:
+            review.append(side)
+        for match in fixture.get("individual_matches", []):
+            if match.get(f"player{side}") or match.get(f"player{side}_hks_no"):
+                match[f"player{side}"] = None
+                match.pop(f"player{side}_hks_no", None)
+                match["status"] = "unresolved"
+    save_json(PLAYER_MATCHES_FILE, data)
+    os.makedirs("docs", exist_ok=True)
+    save_json("docs/player_matches.json", data)
+    save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(data))
+    print(f"Original files backed up in {backup}")
+    return issues
+
+
+def solve_historical_team(league, team, results, history, published, node_limit=500000):
+    """Exact season-wide search. No existing assignments are assumed correct.
+
+    Return status and a unique mapping of fixture IDs to named slots, if proven.
+    Stop after two solutions or a search limit; neither permits automatic repair.
     """
-    if (score in SPECIAL_RESULTS) != (other_score in SPECIAL_RESULTS):
-        return True
-    if position == other_position:
-        return False
-    return (position < other_position) == (order < other_order) and order != other_order
+    from itertools import combinations
+
+    targets = {}
+    for h, p in published.get(team, {}).get("players", {}).items():
+        vals = [p.get(k) for k in ("games_played", "total_game_points", "won", "lost")]
+        if any(v is None for v in vals):
+            return "incomplete ranking data", None
+        g, pts, w, l = vals
+        if any(float(v) != int(v) or v < 0 for v in vals) or g != w + l:
+            return "invalid ranking data", None
+        targets[str(h)] = (int(g), int(pts), int(w), int(l))
+    if not targets:
+        return "no published players", None
+    options = []
+    nodes = 0
+    for fid, match in results.items():
+        if team not in (match.get("team1"), match.get("team2")) or not match.get("result"):
+            continue
+        side = 1 if match["team1"] == team else 2
+        a, b = resolve_cr_scores(match["result"])
+        if len(a) != LEAGUES[league]["positions"] or len(b) != len(a):
+            return "ambiguous or invalid official score: " + fid, None
+        date = normalise_date(match.get("date"))
+        snapshots = history.get(league, {}).get(team, {})
+        dates = [d for d in snapshots if date and d <= date]
+        if not dates:
+            return "missing historical roster: " + fid, None
+        effective = max(dates)
+        roster = snapshots[effective].get("players", {})
+        if not roster or any(str(h) not in targets or not isinstance(p.get("order"), int) for h, p in roster.items()):
+            return "incomplete historical roster/ranking coverage: " + fid, None
+        eligible = sorted(((str(h), p) for h, p in roster.items() if targets[str(h)][0]), key=lambda x: x[1]["order"])
+        scores = a if side == 1 else b
+        slots = [(i, "3-0" if s in SPECIAL_RESULTS else s) for i, s in enumerate(scores, 1) if s is not None]
+        candidates = []
+        for lineup in combinations(eligible, len(slots)):
+            nodes += 1
+            if nodes > node_limit:
+                return "search limit reached", None
+            orders = [p["order"] for _, p in lineup]
+            if any(x >= y for x, y in zip(orders, orders[1:])):
+                continue
+            entries = []
+            for (pos, score), (h, p) in zip(slots, lineup):
+                v = (1, POINTS_TABLE[pos][score], int(score.startswith("3-")), int(score.endswith("-3")))
+                if any(x > y for x, y in zip(v, targets[h])):
+                    break
+                entries.append((pos, h, p["name"], v))
+            else:
+                candidates.append(entries)
+        if not candidates:
+            return "no eligible lineup: " + fid, None
+        options.append((fid, side, effective, candidates))
+    if not options:
+        return "no completed fixtures", None
+    # Aggregate totals must agree before searching.
+    if sum(v[0] for v in targets.values()) != sum(len(o[3][0]) for o in options):
+        return "published appearance count conflicts with official scores", None
+    options.sort(key=lambda o: len(o[3]))
+    remaining = dict(targets)
+    solutions = []
+    exhausted = False
+
+    def search(i, chosen):
+        nonlocal nodes, exhausted
+        nodes += 1
+        if nodes > node_limit:
+            exhausted = True
+            return
+        if len(solutions) >= 2 or exhausted:
+            return
+        if any(v[0] > len(options) - i for v in remaining.values()):
+            return
+        if i == len(options):
+            if all(not any(v) for v in remaining.values()):
+                solutions.append(dict(chosen))
+            return
+        fid, side, effective, candidates = options[i]
+        for entries in candidates:
+            if exhausted or len(solutions) >= 2:
+                return
+            if any(any(x > y for x, y in zip(v, remaining[h])) for _, h, _, v in entries):
+                continue
+            for _, h, _, v in entries:
+                remaining[h] = tuple(y - x for x, y in zip(v, remaining[h]))
+            chosen[fid] = (side, effective, entries)
+            search(i + 1, chosen)
+            del chosen[fid]
+            for _, h, _, v in entries:
+                remaining[h] = tuple(y + x for x, y in zip(v, remaining[h]))
+
+    search(0, {})
+    if exhausted:
+        return "search limit reached", None
+    if len(solutions) != 1:
+        return ("multiple valid reconstructions" if solutions else "no valid reconstruction"), None
+    return "unique", solutions[0]
+
+
+def repair_historical_lineups(league_names=("L4", "D15B"), apply_changes=False, current_results=None):
+    """Reconsider all fixtures of quarantined or order-invalid teams only."""
+    from copy import deepcopy
+
+    original = load_json(PLAYER_MATCHES_FILE)
+    results = load_json(RESULTS_FILE) if current_results is None else current_results
+    history = load_json(ROSTER_HISTORY_FILE)
+    targets = {
+        (i["league"], i["team"])
+        for i in audit_lineup_order(original, history, league_names)
+        if i["kind"] == "violation"
+    }
+    for league in league_names:
+        for f in original.get(league, {}).values():
+            for side in f.get("lineup_review", []):
+                targets.add((league, f[f"team{side}"]))
+    reports = []
+    working = deepcopy(original)
+    snapshots = {}
+    for league, team in sorted(targets):
+        if league not in snapshots:
+            snapshots[league] = get_players(league)
+        status, solution = solve_historical_team(league, team, results.get(league, {}), history, snapshots[league])
+        report = {"league": league, "team": team, "status": status, "changes": []}
+        reports.append(report)
+        if status != "unique":
+            continue
+        trial = deepcopy(working)
+        fixtures = trial.get(league, {})
+        # Never invent missing opposing records or change official scores.
+        if any(
+            fid not in fixtures or fixtures[fid].get("team_result") != results[league][fid]["result"]
+            for fid in solution
+        ) or any(team in (f.get("team1"), f.get("team2")) and fid not in solution for fid, f in fixtures.items()):
+            report["status"] = "fixture records missing or out of sync"
+            continue
+        valid = True
+        for fid, (side, effective, entries) in solution.items():
+            f = fixtures[fid]
+            a, b = resolve_cr_scores(f["team_result"])
+            scores = a if side == 1 else b
+            matches = f.get("individual_matches", [])
+            if (
+                len(matches) != len(a)
+                or {m.get("position") for m in matches} != set(range(1, len(a) + 1))
+                or any(m.get("score") != (a[m["position"] - 1] or b[m["position"] - 1]) for m in matches)
+            ):
+                valid = False
+                break
+            assignments = {pos: (h, name) for pos, h, name, _ in entries}
+            for m in matches:
+                pos = m["position"]
+                key = f"player{side}"
+                hk = key + "_hks_no"
+                old = m.get(hk)
+                h, name = assignments.get(pos, (None, None))
+                if old != h:
+                    report["changes"].append(
+                        {
+                            "fixture": fid,
+                            "position": pos,
+                            "side": key,
+                            "old_hks_no": old,
+                            "hks_no": h,
+                            "name": name,
+                            "roster_date": effective,
+                        }
+                    )
+                m[key] = name
+                if h is None:
+                    m.pop(hk, None)
+                else:
+                    m[hk] = h
+                m["status"] = (
+                    "confirmed"
+                    if all(bool(m.get(f"player{s}_hks_no")) == (ss[pos - 1] is not None) for s, ss in ((1, a), (2, b)))
+                    else "unresolved"
+                )
+            review = [s for s in f.get("lineup_review", []) if s != side]
+            if review:
+                f["lineup_review"] = review
+            else:
+                f.pop("lineup_review", None)
+        if not valid or any(i["team"] == team for i in audit_lineup_order(trial, history, (league,))):
+            report["status"] = "validation failed"
+            report["changes"] = []
+            continue
+        _, bad = audit_player_statistics((league,), trial, {league: snapshots[league]})
+        if any(m["team"] == team for m in bad):
+            report["status"] = "statistics validation failed"
+            report["changes"] = []
+            continue
+        working = trial
+    if apply_changes and working != original:
+        from shutil import copy2
+        from tempfile import mkdtemp
+
+        backup = mkdtemp(prefix="historical-solver-backup-", dir=".")
+        for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, "docs/player_matches.json"):
+            if os.path.exists(path):
+                copy2(path, os.path.join(backup, path.replace("/", "_")))
+        save_json(PLAYER_MATCHES_FILE, working)
+        os.makedirs("docs", exist_ok=True)
+        save_json("docs/player_matches.json", working)
+        save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(working))
+        print("Original files backed up in " + backup)
+    return reports
 
 
 def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=False, current_results=None):
@@ -453,7 +751,10 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
         fixtures = working.setdefault(league, {})
         source = results.get(league, {})
         new_ids = set()
-        blocked = set()
+        blocked = {i["team"] for i in audit_lineup_order(original, history, (league,))}
+        for fixture in fixtures.values():
+            if fixture.get("lineup_review"):
+                blocked.update((fixture.get("team1"), fixture.get("team2")))
         slots_by_team = {}
         for fid, live in source.items():
             result = live.get("result")
@@ -525,10 +826,8 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                 rosters[fid] = roster
                 key = f"player{side}_hks_no"
                 pos = match["position"]
-                fixed = [
-                    (m["position"], str(m[key]), m.get("score")) for m in fixture["individual_matches"] if m.get(key)
-                ]
-                if any(h not in roster for _, h, _ in fixed):
+                fixed = [(m["position"], str(m[key])) for m in fixture["individual_matches"] if m.get(key)]
+                if any(h not in roster for _, h in fixed):
                     break
                 expected = expected_player_delta(pos, "3-0" if score in SPECIAL_RESULTS else score)
                 candidates = []
@@ -538,8 +837,10 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                         continue
                     order = roster[h]["order"]
                     if any(
-                        h == old or not order_compatible(pos, order, score, p, roster[old]["order"], fixed_score)
-                        for p, old, fixed_score in fixed
+                        h == old
+                        or (p < pos and roster[old]["order"] >= order)
+                        or (p > pos and roster[old]["order"] <= order)
+                        for p, old in fixed
                     ):
                         continue
                     candidates.append(candidate)
@@ -554,7 +855,7 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                 if i == len(slots):
                     solutions.append(chosen[:])
                     return
-                fid, match, side, score, _ = slots[i]
+                fid, match, side, _, _ = slots[i]
                 pos = match["position"]
                 for c in options[i]:
                     h = c["hks_no"]
@@ -563,13 +864,9 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
                     order = rosters[fid][h]["order"]
                     if any(
                         slots[j][0] == fid
-                        and not order_compatible(
-                            pos,
-                            order,
-                            score,
-                            slots[j][1]["position"],
-                            rosters[fid][old["hks_no"]]["order"],
-                            slots[j][3],
+                        and (
+                            (slots[j][1]["position"] < pos and rosters[fid][old["hks_no"]]["order"] >= order)
+                            or (slots[j][1]["position"] > pos and rosters[fid][old["hks_no"]]["order"] <= order)
                         )
                         for j, old in enumerate(chosen)
                     ):
@@ -611,6 +908,15 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
         if key not in before_map or any(abs(v) > abs(before_map[key][k]) + 0.01 for k, v in delta.items()):
             print("Audit repair aborted: proposed changes worsen ranking discrepancies.")
             return []
+    before_issues = {
+        (i["league"], i["fixture"], i["side"], i["kind"]) for i in audit_lineup_order(original, history, league_names)
+    }
+    after_issues = {
+        (i["league"], i["fixture"], i["side"], i["kind"]) for i in audit_lineup_order(working, history, league_names)
+    }
+    if after_issues - before_issues:
+        print("Audit repair aborted: proposed changes introduce a lineup-order issue.")
+        return []
     if apply_changes and repairs:
         save_json(PLAYER_MATCHES_FILE, working)
         os.makedirs("docs", exist_ok=True)
@@ -1646,12 +1952,7 @@ def solve_team_lineup(
 
             # as playing position increases.
 
-            if any(
-                not order_compatible(
-                    position, player["order"], scores[position - 1], old_pos, old["order"], scores[old_pos - 1]
-                )
-                for old_pos, old in chosen.items()
-            ):
+            if player["order"] <= last_order:
 
                 continue
 
@@ -2169,6 +2470,13 @@ def solve_missing_positions(
 
         used_hks.add(registered["hks_no"])
 
+    # Existing named players must themselves obey the same hard rule.
+    fixed_order = [player["order"] for _, player in sorted(fixed.items())]
+    if any(a >= b for a, b in zip(fixed_order, fixed_order[1:])):
+        return {}
+    if len(used_hks) != len(fixed):
+        return {}
+
     missing_positions = []
 
     candidates_by_position = {}
@@ -2225,9 +2533,13 @@ def solve_missing_positions(
 
                 fixed_order = fixed_player["order"]
 
-                if not order_compatible(
-                    position, order, scores[position - 1], fixed_position, fixed_order, scores[fixed_position - 1]
-                ):
+                if fixed_position < position and fixed_order >= order:
+
+                    valid = False
+
+                    break
+
+                if fixed_position > position and fixed_order <= order:
 
                     valid = False
 
@@ -2338,9 +2650,13 @@ def solve_missing_positions(
 
                 chosen_order = chosen_player["order"]
 
-                if not order_compatible(
-                    position, order, scores[position - 1], chosen_position, chosen_order, scores[chosen_position - 1]
-                ):
+                if chosen_position < position and chosen_order >= order:
+
+                    valid = False
+
+                    break
+
+                if chosen_position > position and chosen_order <= order:
 
                     valid = False
 
@@ -2410,10 +2726,20 @@ def retry_unresolved_fixtures(
     roster_history = load_json(ROSTER_HISTORY_FILE)
 
     unresolved = []
+    blocked = {(i["league"], i["team"]) for i in audit_lineup_order(player_matches, roster_history)}
+    for league_name, fixtures in player_matches.items():
+        for fixture in fixtures.values():
+            if fixture.get("lineup_review"):
+                blocked.update((league_name, fixture.get(f"team{side}")) for side in (1, 2))
 
     for league_name, fixtures in player_matches.items():
 
         for match_id, fixture in fixtures.items():
+
+            if fixture.get("lineup_review") or any(
+                (league_name, fixture.get(f"team{side}")) in blocked for side in (1, 2)
+            ):
+                continue
 
             if not fixture_has_unresolved(fixture):
 
@@ -2656,10 +2982,19 @@ def process_result_updates(
         )
 
     reconstructed = {}
+    blocked = {(i["league"], i["team"]) for i in audit_lineup_order(player_matches, roster_history)}
+    for league, fixtures in player_matches.items():
+        for existing in fixtures.values():
+            if existing.get("lineup_review"):
+                blocked.update((league, existing.get(f"team{side}")) for side in (1, 2))
 
     for update in updates:
 
         league_name = update["league"]
+
+        if any((league_name, update.get(f"team{side}")) in blocked for side in (1, 2)):
+            print("Skipping fixture pending manual lineup review: " + update["match_id"])
+            continue
 
         fixture = reconstruct_fixture(
             update,
@@ -2943,6 +3278,10 @@ def audit_and_reopen_corrections(
     changed = False
 
     for league_name in player_matches:
+        invalid_teams = {i["team"] for i in audit_lineup_order(player_matches, league_names=(league_name,))}
+        for fixture in player_matches[league_name].values():
+            if fixture.get("lineup_review"):
+                invalid_teams.update((fixture.get("team1"), fixture.get("team2")))
         league_players = get_players(league_name)
 
         differences = find_ranking_inconsistencies(
@@ -2960,7 +3299,7 @@ def audit_and_reopen_corrections(
 
         for old_player in negative:
             for new_player in positive:
-                if old_player["team"] != new_player["team"]:
+                if old_player["team"] in invalid_teams or old_player["team"] != new_player["team"]:
                     continue
 
                 for (

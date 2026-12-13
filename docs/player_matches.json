@@ -675,53 +675,51 @@
       "individual_matches": [
         {
           "position": 1,
-          "player1": "Chiu Ho Yin",
+          "player1": null,
           "player2": "Yeoh Shu Ting Alexandra",
           "score": "0-3",
-          "status": "confirmed",
-          "player2_hks_no": "34884",
-          "player1_hks_no": "35363"
+          "status": "unresolved",
+          "player2_hks_no": "34884"
         },
         {
           "position": 2,
-          "player1": "Hon Sung Tak",
+          "player1": null,
           "player2": "Leekha Reyansh",
           "score": "1-3",
-          "status": "confirmed",
-          "player2_hks_no": "35000",
-          "player1_hks_no": "35847"
+          "status": "unresolved",
+          "player2_hks_no": "35000"
         },
         {
           "position": 3,
-          "player1": "Chen Yongzhen",
+          "player1": null,
           "player2": "Carlsson Rosa",
           "score": "0-3",
-          "status": "confirmed",
-          "player2_hks_no": "34788",
-          "player1_hks_no": "36133"
+          "status": "unresolved",
+          "player2_hks_no": "34788"
         },
         {
           "position": 4,
           "score": "CR",
           "effective_score": "3-0",
           "result_type": "concession",
-          "player1": "Chan Yui Ching Kayden",
+          "player1": null,
           "player2": null,
-          "status": "confirmed",
-          "player1_hks_no": "35846"
+          "status": "unresolved"
         },
         {
           "position": 5,
           "score": "CR",
           "effective_score": "3-0",
           "result_type": "concession",
-          "player1": "Yang Zi Kang",
+          "player1": null,
           "player2": null,
-          "status": "confirmed",
-          "player1_hks_no": "35372"
+          "status": "unresolved"
         }
       ],
-      "notification_sent": false
+      "notification_sent": false,
+      "lineup_review": [
+        1
+      ]
     },
     "28/11/2026|French Boast Club|The Zero Squash Club D15B|Sir Denys Roberts Squash Court|17:00:00": {
       "week": "week 4",
@@ -1440,8 +1438,8 @@
           "player2": "Yuen Wai Ting",
           "score": "3-0",
           "status": "confirmed",
-          "player1_hks_no": "34589",
-          "player2_hks_no": "31848"
+          "player2_hks_no": "31848",
+          "player1_hks_no": "34589"
         },
         {
           "position": 2,
@@ -1449,8 +1447,8 @@
           "player2": "Chak Wai Suen",
           "score": "0-3",
           "status": "confirmed",
-          "player1_hks_no": "34789",
-          "player2_hks_no": "34870"
+          "player2_hks_no": "34870",
+          "player1_hks_no": "34789"
         },
         {
           "position": 3,
@@ -1458,8 +1456,8 @@
           "player2": "Wong Chor Wai",
           "score": "3-1",
           "status": "confirmed",
-          "player1_hks_no": "35173",
-          "player2_hks_no": "35854"
+          "player2_hks_no": "35854",
+          "player1_hks_no": "35173"
         },
         {
           "position": 4,
@@ -1472,7 +1470,10 @@
           "player1_hks_no": "34788"
         }
       ],
-      "notification_sent": false
+      "notification_sent": false,
+      "lineup_review": [
+        1
+      ]
     },
     "13/11/2026|Hong Kong Football Club L4A|JESSICA L4|Hong Kong Football Club|19:00:00": {
       "week": "week 4",

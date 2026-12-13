@@ -9,6 +9,8 @@ from config import LEAGUES, results_url
 from player_matches import (
     audit_and_reopen_corrections,
     audit_player_statistics,
+    audit_lineup_order,
+    repair_historical_lineups,
     fixture_has_unresolved,
     mark_fixture_notified,
     process_result_updates,
@@ -48,6 +50,10 @@ def run_audit_fix():
             send_telegram_message(message)
             return
 
+    historical = repair_historical_lineups(tuple(LEAGUES), apply_changes=True, current_results=live)
+    historical_lines = [
+        f"{r['league']} | {r['team']}: {r['status']} ({len(r['changes'])} proposed changes)" for r in historical
+    ]
     repairs = repair_unresolved_from_audit(
         tuple(LEAGUES),
         apply_changes=True,
@@ -55,8 +61,16 @@ def run_audit_fix():
     )
 
     if not repairs:
-        message = "✅ Audit repair complete\n\n" "No uniquely repairable " "matches found."
+        message = "Audit repair complete\n\nNo uniquely repairable matches found."
+        from player_matches import load_json
 
+        if audit_lineup_order() or any(
+            f.get("lineup_review") for fixtures in load_json(PLAYER_MATCHES_FILE).values() for f in fixtures.values()
+        ):
+            message += "\n⚠️ Historical lineup issues remain. Run /audit for details."
+
+        if historical_lines:
+            message += "\n\nHistorical solver:\n" + "\n".join(historical_lines)
         print(message)
         send_telegram_message(message)
         return
@@ -76,6 +90,8 @@ def run_audit_fix():
             ]
         )
 
+    if historical_lines:
+        lines.extend(["", "Historical solver:", *historical_lines])
     message = "\n".join(lines)
 
     print(message)
@@ -593,6 +609,32 @@ def run_audit():
                 lines.append(f"⚠️ {label} player fixtures: {len(fixtures)}")
                 for league, match_id, result in fixtures:
                     lines.append(f"{league} | {match_id} | {result}")
+
+    lines.extend(["", "HISTORICAL LINEUP VALIDATION"])
+    issues = audit_lineup_order(stored_player_matches)
+    review = [
+        (league, fid)
+        for league, fixtures in stored_player_matches.items()
+        for fid, fixture in fixtures.items()
+        if fixture.get("lineup_review")
+    ]
+    unresolved = [
+        (league, fid)
+        for league, fixtures in stored_player_matches.items()
+        for fid, fixture in fixtures.items()
+        if fixture_has_unresolved(fixture)
+    ]
+    if not issues and not review and not unresolved:
+        lines.append("✅ All stored lineups pass historical order checks")
+    for issue in issues:
+        order = ", ".join(map(str, issue["orders"]))
+        lines.append(
+            f"⚠️ {issue['kind']}: {issue['league']} | {issue['fixture']} | {issue['team']} | roster {issue.get('roster_date')} | order [{order}] | {issue['reason']}"
+        )
+    for league, fid in review:
+        lines.append(f"⚠️ Manual lineup review required: {league} | {fid}")
+    if unresolved:
+        lines.append(f"⚠️ Fixtures with unresolved players: {len(unresolved)}")
 
     lines.extend(
         [

@@ -586,47 +586,20 @@
       },
       "35846": {
         "name": "Chan Yui Ching Kayden",
-        "average": 14.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 42.0,
-        "won": 2,
+        "average": 12.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 24.0,
+        "won": 1,
         "lost": 1
       },
       "35372": {
         "name": "Yang Zi Kang",
-        "average": 11.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 33.0,
-        "won": 2,
-        "lost": 1
-      },
-      "35363": {
-        "name": "Chiu Ho Yin",
-        "average": 12.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 12.0,
-        "won": 0,
-        "lost": 1
-      },
-      "35847": {
-        "name": "Hon Sung Tak",
-        "average": 12.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 12.0,
-        "won": 0,
-        "lost": 1
-      },
-      "36133": {
-        "name": "Chen Yongzhen",
-        "average": 6.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 6.0,
-        "won": 0,
+        "average": 9.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 18.0,
+        "won": 1,
         "lost": 1
       }
     },
