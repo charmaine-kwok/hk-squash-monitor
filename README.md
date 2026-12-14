@@ -334,6 +334,7 @@ The web interface is published through GitHub Pages:
 The interface supports:
 
 - Player Matches tab with division, week and team filters
+- each player's registered team order on the match date, when historical roster data is available
 - Schedule tab with division, week and team filters
 - Players tab with division and team filters
 - individual player-vs-player results

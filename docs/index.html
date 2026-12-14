@@ -271,6 +271,13 @@
             text-align: right;
         }
 
+        .player-order {
+            display: block;
+            margin-top: 2px;
+            color: #6b7280;
+            font-size: 11px;
+        }
+
         .player-link {
             border: 0;
             padding: 0;
@@ -1398,10 +1405,33 @@
         }
 
 
+        function historicalPlayerOrder(league, team, date, memberId, playerName) {
+            if (!playerName || !date) return null;
+
+            const parts = String(date).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            if (!parts) return null;
+            const matchDate = `${parts[3]}-${parts[2]}-${parts[1]}`;
+            const snapshots = playersData.roster_history?.[league]?.[team] || {};
+            const effectiveDate = Object.keys(snapshots)
+                .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value) && value <= matchDate)
+                .sort()
+                .pop();
+            if (!effectiveDate) return null;
+
+            const players = snapshots[effectiveDate].players || {};
+            let registered = memberId ? players[String(memberId)] : null;
+            if (!memberId) {
+                const matches = Object.values(players).filter(player => player.name === playerName);
+                if (matches.length === 1) registered = matches[0];
+            }
+            return Number.isInteger(registered?.order) && registered.order > 0 ? registered.order : null;
+        }
+
         function playerHtml(
             playerName,
             memberId,
-            unresolved = false
+            unresolved = false,
+            order = null
         ) {
             if (!playerName) {
                 if (unresolved) {
@@ -1419,13 +1449,7 @@
                 `;
             }
 
-            if (!memberId) {
-                return escapeHtml(
-                    playerName
-                );
-            }
-
-            return `
+            const name = !memberId ? escapeHtml(playerName) : `
                 <button
                     type="button"
                     class="player-link"
@@ -1435,11 +1459,17 @@
                     ${escapeHtml(playerName)}
                 </button>
             `;
+            const orderLabel = order === null ? "" : `
+                <span class="player-order" aria-label="Registered team order ${escapeHtml(order)} on match date">
+                    Order ${escapeHtml(order)}
+                </span>
+            `;
+            return name + orderLabel;
         }
 
 
         function createIndividualRow(
-            match, teamResult
+            match, fixture, league
         ) {
 
             const row =
@@ -1462,14 +1492,16 @@
                 playerHtml(
                     match.player1,
                     match.player1_hks_no,
-                    isUnresolved
+                    isUnresolved,
+                    historicalPlayerOrder(league, fixture.team1, fixture.date, match.player1_hks_no, match.player1)
                 );
 
             let player2 =
                 playerHtml(
                     match.player2,
                     match.player2_hks_no,
-                    isUnresolved
+                    isUnresolved,
+                    historicalPlayerOrder(league, fixture.team2, fixture.date, match.player2_hks_no, match.player2)
                 );
 
             let score =
@@ -1480,7 +1512,7 @@
             if (isConcession || ["CR", "WO"].includes(match.score)) {
                 // The official team result determines concession direction,
                 // even when the winning player's identity is unresolved.
-                const parsed = String(teamResult || "").match(/^\s*(\d+)\s*-\s*(\d+)\s*\(([^)]+)\)\s*$/);
+                const parsed = String(fixture.team_result || "").match(/^\s*(\d+)\s*-\s*(\d+)\s*\(([^)]+)\)\s*$/);
                 let winner = null;
                 if (parsed) {
                     const scores = parsed[3].split(",").map(s => s.trim());
@@ -1778,7 +1810,7 @@
 
                                 card.appendChild(
                                     createIndividualRow(
-                                        individualMatch, match.team_result
+                                        individualMatch, match, league
                                     )
                                 );
 

@@ -1307,8 +1307,11 @@ def save_players_for_website(
         "divisions": {},
     }
 
+    roster_history = load_json(ROSTER_HISTORY_FILE)
+
     for league_name in league_names:
         league_players = get_players(league_name)
+        roster_history = save_roster_snapshot(league_name, league_players)
 
         division_output = {
             "teams": {},
@@ -1363,6 +1366,8 @@ def save_players_for_website(
             }
 
         output["divisions"][league_name] = division_output
+
+    output["roster_history"] = roster_history
 
     os.makedirs(
         "docs",

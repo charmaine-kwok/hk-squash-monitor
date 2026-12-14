@@ -180,6 +180,22 @@ class LineupReviewTests(unittest.TestCase):
         self.assertEqual((match["player1_hks_no"], match["player2_hks_no"]), ("u", "o"))
         self.assertEqual(match["status"], "confirmed")
 
+    def test_player_export_includes_updated_roster_history(self):
+        roster = {"Team": {"effective_date": "2026-11-01", "players": {"1": {"name": "Player", "order": 2}}}}
+        history = {"L4": {"Team": {"2026-11-01": {"players": roster["Team"]["players"]}}}}
+        with (
+            patch.object(pm, "load_json", return_value={}),
+            patch.object(pm, "get_players", return_value=roster),
+            patch.object(pm, "save_roster_snapshot", return_value=history) as snapshot,
+            patch.object(pm, "save_json") as save,
+            patch.object(pm.os, "makedirs"),
+        ):
+            output = pm.save_players_for_website(("L4",))
+
+        snapshot.assert_called_once_with("L4", roster)
+        self.assertEqual(output["roster_history"], history)
+        self.assertEqual(save.call_args.args, ("docs/players.json", output))
+
 
 if __name__ == "__main__":
     unittest.main()
