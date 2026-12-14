@@ -691,12 +691,12 @@
     "Squashathon Ladies": {
       "32610": {
         "name": "Chung Wing Yin",
-        "average": 17.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 51.0,
+        "average": 17.25,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 69.0,
         "won": 1,
-        "lost": 2
+        "lost": 3
       },
       "31848": {
         "name": "Yuen Wai Ting",
@@ -718,12 +718,12 @@
       },
       "30714": {
         "name": "Tsang Ka Lei Carrie",
-        "average": 9.75,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 39.0,
+        "average": 9.0,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 45.0,
         "won": 1,
-        "lost": 3
+        "lost": 4
       },
       "35854": {
         "name": "Wong Chor Wai",
@@ -745,12 +745,21 @@
       },
       "29533": {
         "name": "Cheung Hoi Suen",
-        "average": 10.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 21.0,
+        "average": 10.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 30.0,
         "won": 0,
-        "lost": 2
+        "lost": 3
+      },
+      "36061": {
+        "name": "Ho Hoi Yan",
+        "average": 3.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 3.0,
+        "won": 0,
+        "lost": 1
       }
     },
     "Kwai Tsing District Squash Club L4": {
@@ -922,29 +931,29 @@
     "Hong Kong Cricket Club L4 Rockettes": {
       "35019": {
         "name": "Liang Shijing",
-        "average": 27.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 81.0,
-        "won": 3,
+        "average": 25.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 102.0,
+        "won": 4,
         "lost": 0
       },
       "32932": {
         "name": "Cumming Alison",
-        "average": 8.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 24.0,
-        "won": 0,
-        "lost": 3
-      },
-      "35566": {
-        "name": "Beyers Karli",
         "average": 11.25,
         "matches_played": 4,
         "published_games_played": 4,
         "total_game_points": 45.0,
         "won": 1,
+        "lost": 3
+      },
+      "35566": {
+        "name": "Beyers Karli",
+        "average": 12.6,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 63.0,
+        "won": 2,
         "lost": 3
       },
       "37073": {
@@ -994,11 +1003,11 @@
       },
       "34672": {
         "name": "Simmons Shirndre-Lee",
-        "average": 27.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 27.0,
-        "won": 1,
+        "average": 25.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 51.0,
+        "won": 2,
         "lost": 0
       }
     },

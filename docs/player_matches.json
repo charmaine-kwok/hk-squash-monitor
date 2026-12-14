@@ -1946,6 +1946,52 @@
         }
       ],
       "notification_sent": false
+    },
+    "11/12/2026|Squashathon Ladies|Hong Kong Cricket Club L4 Rockettes|HK Squash Centre|19:00:00": {
+      "week": "week 7",
+      "date": "11/12/2026",
+      "team1": "Squashathon Ladies",
+      "team2": "Hong Kong Cricket Club L4 Rockettes",
+      "team_result": "0-4(2-3,0-3,0-3,0-3)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "score": "2-3",
+          "player1": "Chung Wing Yin",
+          "player2": "Liang Shijing",
+          "status": "confirmed",
+          "player1_hks_no": "32610",
+          "player2_hks_no": "35019"
+        },
+        {
+          "position": 2,
+          "score": "0-3",
+          "player1": "Cheung Hoi Suen",
+          "player2": "Simmons Shirndre-Lee",
+          "status": "confirmed",
+          "player1_hks_no": "29533",
+          "player2_hks_no": "34672"
+        },
+        {
+          "position": 3,
+          "score": "0-3",
+          "player1": "Tsang Ka Lei Carrie",
+          "player2": "Cumming Alison",
+          "status": "confirmed",
+          "player1_hks_no": "30714",
+          "player2_hks_no": "32932"
+        },
+        {
+          "position": 4,
+          "score": "0-3",
+          "player1": "Ho Hoi Yan",
+          "player2": "Beyers Karli",
+          "status": "confirmed",
+          "player1_hks_no": "36061",
+          "player2_hks_no": "35566"
+        }
+      ],
+      "notification_sent": false
     }
   }
 }
