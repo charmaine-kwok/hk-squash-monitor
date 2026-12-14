@@ -484,6 +484,18 @@ def audit_lineup_order(player_matches=None, roster_history=None, league_names=("
     return issues
 
 
+def teams_pending_lineup_review(player_matches, roster_history, league_names):
+    blocked = {
+        (issue["league"], issue["team"])
+        for issue in audit_lineup_order(player_matches, roster_history, league_names)
+    }
+    for league in league_names:
+        for fixture in player_matches.get(league, {}).values():
+            for side in fixture.get("lineup_review", []):
+                blocked.add((league, fixture[f"team{side}"]))
+    return blocked
+
+
 def reopen_invalid_lineups(league_names=("L4", "D15B"), apply_changes=False):
     """Explicit, reversible quarantine; never guess a replacement for an invalid lineup."""
     data = load_json(PLAYER_MATCHES_FILE)
@@ -751,10 +763,9 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
         fixtures = working.setdefault(league, {})
         source = results.get(league, {})
         new_ids = set()
-        blocked = {i["team"] for i in audit_lineup_order(original, history, (league,))}
-        for fixture in fixtures.values():
-            if fixture.get("lineup_review"):
-                blocked.update((fixture.get("team1"), fixture.get("team2")))
+        blocked = {
+            team for _, team in teams_pending_lineup_review(original, history, (league,))
+        }
         slots_by_team = {}
         for fid, live in source.items():
             result = live.get("result")
@@ -2098,21 +2109,9 @@ def reconstruct_fixture(
 
     match_date = update.get("date")
 
-    team1_players = get_historical_team_players(
-        league_name,
-        team1,
-        match_date,
-        league_players,
-        roster_history,
-    )
+    team1_players = get_historical_team_players(league_name, team1, match_date, league_players, roster_history)
 
-    team2_players = get_historical_team_players(
-        league_name,
-        team2,
-        match_date,
-        league_players,
-        roster_history,
-    )
+    team2_players = get_historical_team_players(league_name, team2, match_date, league_players, roster_history)
 
     if team1_players is None:
 
@@ -2122,21 +2121,9 @@ def reconstruct_fixture(
 
         return None
 
-    lineup1 = solve_team_lineup(
-        league_name,
-        team1,
-        scores1,
-        team1_players,
-        state,
-    )
+    lineup1 = solve_team_lineup(league_name, team1, scores1, team1_players, state)
 
-    lineup2 = solve_team_lineup(
-        league_name,
-        team2,
-        scores2,
-        team2_players,
-        state,
-    )
+    lineup2 = solve_team_lineup(league_name, team2, scores2, team2_players, state)
 
     individual_matches = []
 
@@ -2726,19 +2713,11 @@ def retry_unresolved_fixtures(
     roster_history = load_json(ROSTER_HISTORY_FILE)
 
     unresolved = []
-    blocked = {(i["league"], i["team"]) for i in audit_lineup_order(player_matches, roster_history)}
-    for league_name, fixtures in player_matches.items():
-        for fixture in fixtures.values():
-            if fixture.get("lineup_review"):
-                blocked.update((league_name, fixture.get(f"team{side}")) for side in (1, 2))
-
     for league_name, fixtures in player_matches.items():
 
         for match_id, fixture in fixtures.items():
 
-            if fixture.get("lineup_review") or any(
-                (league_name, fixture.get(f"team{side}")) in blocked for side in (1, 2)
-            ):
+            if fixture.get("lineup_review"):
                 continue
 
             if not fixture_has_unresolved(fixture):
@@ -2804,21 +2783,9 @@ def retry_unresolved_fixtures(
 
         match_date = fixture.get("date") or source_match.get("date")
 
-        team1_players = get_historical_team_players(
-            league_name,
-            team1,
-            match_date,
-            live_players,
-            roster_history,
-        )
+        team1_players = get_historical_team_players(league_name, team1, match_date, live_players, roster_history)
 
-        team2_players = get_historical_team_players(
-            league_name,
-            team2,
-            match_date,
-            live_players,
-            roster_history,
-        )
+        team2_players = get_historical_team_players(league_name, team2, match_date, live_players, roster_history)
 
         # If no roster effective on/before the match date
 
@@ -2839,25 +2806,9 @@ def retry_unresolved_fixtures(
             [],
         )
 
-        resolved1 = solve_missing_positions(
-            league_name,
-            team1,
-            scores1,
-            team1_players,
-            state,
-            matches,
-            side=1,
-        )
+        resolved1 = solve_missing_positions(league_name, team1, scores1, team1_players, state, matches, side=1)
 
-        resolved2 = solve_missing_positions(
-            league_name,
-            team2,
-            scores2,
-            team2_players,
-            state,
-            matches,
-            side=2,
-        )
+        resolved2 = solve_missing_positions(league_name, team2, scores2, team2_players, state, matches, side=2)
 
         fixture_improved = False
 
@@ -2982,20 +2933,25 @@ def process_result_updates(
         )
 
     reconstructed = {}
-    blocked = {(i["league"], i["team"]) for i in audit_lineup_order(player_matches, roster_history)}
-    for league, fixtures in player_matches.items():
-        for existing in fixtures.values():
-            if existing.get("lineup_review"):
-                blocked.update((league, existing.get(f"team{side}")) for side in (1, 2))
+    issues = audit_lineup_order(player_matches, roster_history, player_matches)
+    review_teams = teams_pending_lineup_review(player_matches, roster_history, player_matches)
+    review_fixtures = {(issue["league"], issue["fixture"]) for issue in issues}
 
     for update in updates:
 
         league_name = update["league"]
 
-        if any((league_name, update.get(f"team{side}")) in blocked for side in (1, 2)):
-            print("Skipping fixture pending manual lineup review: " + update["match_id"])
+        match_id = update["match_id"]
+        existing = player_matches.get(league_name, {}).get(match_id, {})
+        if existing.get("lineup_review") or (league_name, match_id) in review_fixtures:
+            print("Skipping fixture pending manual lineup review: " + match_id)
             continue
 
+        affected_teams = {
+            update[f"team{side}"] for side in (1, 2) if (league_name, update[f"team{side}"]) in review_teams
+        }
+        if affected_teams:
+            print("Warning: historical lineup review may affect player inference for " + ", ".join(sorted(affected_teams)))
         fixture = reconstruct_fixture(
             update,
             league_players[league_name],
@@ -3278,10 +3234,10 @@ def audit_and_reopen_corrections(
     changed = False
 
     for league_name in player_matches:
-        invalid_teams = {i["team"] for i in audit_lineup_order(player_matches, league_names=(league_name,))}
-        for fixture in player_matches[league_name].values():
-            if fixture.get("lineup_review"):
-                invalid_teams.update((fixture.get("team1"), fixture.get("team2")))
+        history = load_json(ROSTER_HISTORY_FILE)
+        invalid_teams = {
+            team for _, team in teams_pending_lineup_review(player_matches, history, (league_name,))
+        }
         league_players = get_players(league_name)
 
         differences = find_ranking_inconsistencies(

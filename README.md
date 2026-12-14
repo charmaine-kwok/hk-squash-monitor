@@ -264,6 +264,12 @@ The project combines this with:
 
 to reconstruct which players participated at each position.
 
+If a historical lineup needs review, later fixtures can still be reconstructed
+for both teams. An incorrect historical lineup can make the affected team's
+player-statistics baseline unreliable, so later inferences should be checked.
+Audit repair can recover missing fixture records when their player assignments
+can be uniquely verified; it does not guess ambiguous lineups.
+
 Player order is treated as an ascending constraint.
 
 For example, if selected players have registered orders:
