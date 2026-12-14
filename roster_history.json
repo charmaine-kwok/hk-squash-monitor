@@ -144,6 +144,60 @@
             "ranking": "0"
           }
         }
+      },
+      "2026-12-15": {
+        "players": {
+          "32610": {
+            "name": "Chung Wing Yin",
+            "order": 1,
+            "ranking": "0"
+          },
+          "34870": {
+            "name": "Chak Wai Suen",
+            "order": 2,
+            "ranking": "6"
+          },
+          "31848": {
+            "name": "Yuen Wai Ting",
+            "order": 3,
+            "ranking": "0"
+          },
+          "29533": {
+            "name": "Cheung Hoi Suen",
+            "order": 4,
+            "ranking": "0"
+          },
+          "35085": {
+            "name": "Cheung Diana",
+            "order": 5,
+            "ranking": "0"
+          },
+          "30714": {
+            "name": "Tsang Ka Lei Carrie",
+            "order": 6,
+            "ranking": "10"
+          },
+          "35473": {
+            "name": "Lin Jia Li",
+            "order": 7,
+            "ranking": "0"
+          },
+          "35854": {
+            "name": "Wong Chor Wai",
+            "order": 8,
+            "ranking": "0"
+          },
+          "36135": {
+            "name": "Chan Tat Ki",
+            "order": 9,
+            "ranking": "0"
+          },
+          "36061": {
+            "name": "Ho Hoi Yan",
+            "order": 10,
+            "ranking": "0"
+          }
+        }
       }
     },
     "JESSICA L4 Mochis": {
@@ -392,7 +446,7 @@
           "35566": {
             "name": "Beyers Karli",
             "order": 9,
-            "ranking": "0"
+            "ranking": "8"
           },
           "34646": {
             "name": "Mak Wing Sze",
@@ -589,7 +643,7 @@
           "26243": {
             "name": "Man Angela Pui Kei",
             "order": 3,
-            "ranking": "8"
+            "ranking": "9"
           },
           "34108": {
             "name": "Dua Jigyasa",
