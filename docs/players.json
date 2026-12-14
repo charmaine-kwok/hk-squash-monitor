@@ -990,60 +990,60 @@
               "hks_no": "35267",
               "name": "Yu Tak Gi",
               "ranking": "0",
-              "points": 23.0,
+              "points": 24.0,
               "overall_rank": null,
-              "games_played": 3,
-              "won": 2,
+              "games_played": 4,
+              "won": 3,
               "lost": 1,
-              "total_game_points": 69.0
+              "total_game_points": 96.0
             },
             {
               "order": 2,
               "hks_no": "35250",
               "name": "Hong Ming Chit",
               "ranking": "0",
-              "points": 15.0,
+              "points": 18.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 1,
+              "games_played": 3,
+              "won": 2,
               "lost": 1,
-              "total_game_points": 30.0
+              "total_game_points": 54.0
             },
             {
               "order": 3,
               "hks_no": "35106",
               "name": "Lu Tsz Him",
               "ranking": "0",
-              "points": 24.0,
+              "points": 22.5,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 24.0
+              "total_game_points": 45.0
             },
             {
               "order": 4,
               "hks_no": "35471",
               "name": "Wong Chi Chi",
               "ranking": "0",
-              "points": 19.5,
+              "points": 19.0,
               "overall_rank": null,
-              "games_played": 2,
-              "won": 2,
+              "games_played": 3,
+              "won": 3,
               "lost": 0,
-              "total_game_points": 39.0
+              "total_game_points": 57.0
             },
             {
               "order": 5,
               "hks_no": "35464",
               "name": "Tam Sum Yi",
               "ranking": "0",
-              "points": 21.0,
+              "points": 18.0,
               "overall_rank": null,
-              "games_played": 1,
-              "won": 1,
+              "games_played": 2,
+              "won": 2,
               "lost": 0,
-              "total_game_points": 21.0
+              "total_game_points": 36.0
             },
             {
               "order": 6,
@@ -1776,24 +1776,24 @@
               "hks_no": "35337",
               "name": "Tam Chuen Shing",
               "ranking": "0",
-              "points": null,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 0,
+              "games_played": 1,
               "won": 0,
-              "lost": 0,
-              "total_game_points": 0.0
+              "lost": 1,
+              "total_game_points": 12.0
             },
             {
               "order": 2,
               "hks_no": "26010",
               "name": "Chiu Yee Lai",
               "ranking": "0",
-              "points": 20.0,
+              "points": 17.25,
               "overall_rank": null,
-              "games_played": 3,
+              "games_played": 4,
               "won": 2,
-              "lost": 1,
-              "total_game_points": 60.0
+              "lost": 2,
+              "total_game_points": 69.0
             },
             {
               "order": 3,
@@ -1812,24 +1812,24 @@
               "hks_no": "33164",
               "name": "Leung Hing Chung",
               "ranking": "0",
-              "points": 16.0,
+              "points": 13.5,
               "overall_rank": null,
-              "games_played": 3,
+              "games_played": 4,
               "won": 2,
-              "lost": 1,
-              "total_game_points": 48.0
+              "lost": 2,
+              "total_game_points": 54.0
             },
             {
               "order": 5,
               "hks_no": "33418",
               "name": "Lo Wing Yan",
               "ranking": "0",
-              "points": 15.0,
+              "points": 12.0,
               "overall_rank": null,
-              "games_played": 3,
+              "games_played": 4,
               "won": 2,
-              "lost": 1,
-              "total_game_points": 45.0
+              "lost": 2,
+              "total_game_points": 48.0
             },
             {
               "order": 6,
@@ -1860,11 +1860,11 @@
               "hks_no": "36554",
               "name": "Chen Shuai Yun",
               "ranking": "0",
-              "points": 15.0,
+              "points": 7.5,
               "overall_rank": null,
-              "games_played": 1,
+              "games_played": 2,
               "won": 1,
-              "lost": 0,
+              "lost": 1,
               "total_game_points": 15.0
             },
             {

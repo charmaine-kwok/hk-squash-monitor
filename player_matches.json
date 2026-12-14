@@ -775,6 +775,61 @@
         }
       ],
       "notification_sent": true
+    },
+    "12/12/2026|The Zero Squash Club D15B|North District Sports Association 3|Kwun Chung Sports Centre|17:00:00": {
+      "week": "week 5",
+      "date": "12/12/2026",
+      "team1": "The Zero Squash Club D15B",
+      "team2": "North District Sports Association 3",
+      "team_result": "5-0(3-0,3-0,3-0,3-0,3-0)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Yu Tak Gi",
+          "player1_hks_no": "35267",
+          "player2": "Tam Chuen Shing",
+          "player2_hks_no": "35337",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Hong Ming Chit",
+          "player1_hks_no": "35250",
+          "player2": "Chiu Yee Lai",
+          "player2_hks_no": "26010",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Lu Tsz Him",
+          "player1_hks_no": "35106",
+          "player2": "Leung Hing Chung",
+          "player2_hks_no": "33164",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Wong Chi Chi",
+          "player1_hks_no": "35471",
+          "player2": "Lo Wing Yan",
+          "player2_hks_no": "33418",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "player1": "Tam Sum Yi",
+          "player1_hks_no": "35464",
+          "player2": "Chen Shuai Yun",
+          "player2_hks_no": "36554",
+          "score": "3-0",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {

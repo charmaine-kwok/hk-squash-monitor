@@ -3,29 +3,29 @@
     "The Zero Squash Club D15B": {
       "35267": {
         "name": "Yu Tak Gi",
-        "average": 23.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 69.0,
-        "won": 2,
+        "average": 24.0,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 96.0,
+        "won": 3,
         "lost": 1
       },
       "35250": {
         "name": "Hong Ming Chit",
-        "average": 15.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 30.0,
-        "won": 1,
+        "average": 18.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 54.0,
+        "won": 2,
         "lost": 1
       },
       "35464": {
         "name": "Tam Sum Yi",
-        "average": 21.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 21.0,
-        "won": 1,
+        "average": 18.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 36.0,
+        "won": 2,
         "lost": 0
       },
       "35441": {
@@ -48,20 +48,20 @@
       },
       "35106": {
         "name": "Lu Tsz Him",
-        "average": 24.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 24.0,
-        "won": 1,
+        "average": 22.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 45.0,
+        "won": 2,
         "lost": 0
       },
       "35471": {
         "name": "Wong Chi Chi",
-        "average": 19.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 39.0,
-        "won": 2,
+        "average": 19.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 57.0,
+        "won": 3,
         "lost": 0
       },
       "35467": {
@@ -411,30 +411,30 @@
     "North District Sports Association 3": {
       "26010": {
         "name": "Chiu Yee Lai",
-        "average": 20.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 60.0,
+        "average": 17.25,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 69.0,
         "won": 2,
-        "lost": 1
+        "lost": 2
       },
       "33164": {
         "name": "Leung Hing Chung",
-        "average": 16.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 48.0,
+        "average": 13.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 54.0,
         "won": 2,
-        "lost": 1
+        "lost": 2
       },
       "33418": {
         "name": "Lo Wing Yan",
-        "average": 15.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 45.0,
+        "average": 12.0,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 48.0,
         "won": 2,
-        "lost": 1
+        "lost": 2
       },
       "36553": {
         "name": "Deng Hui Ru",
@@ -465,12 +465,12 @@
       },
       "36554": {
         "name": "Chen Shuai Yun",
-        "average": 15.0,
-        "matches_played": 1,
-        "published_games_played": 1,
+        "average": 7.5,
+        "matches_played": 2,
+        "published_games_played": 2,
         "total_game_points": 15.0,
         "won": 1,
-        "lost": 0
+        "lost": 1
       },
       "26724": {
         "name": "Chiu Yi Hing",
@@ -478,6 +478,15 @@
         "matches_played": 1,
         "published_games_played": 1,
         "total_game_points": 6.0,
+        "won": 0,
+        "lost": 1
+      },
+      "35337": {
+        "name": "Tam Chuen Shing",
+        "average": 12.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 12.0,
         "won": 0,
         "lost": 1
       }
