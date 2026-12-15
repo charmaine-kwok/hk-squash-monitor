@@ -864,8 +864,10 @@
                 "playersContainer"
             );
 
-        const RANKING_API =
-            "https://hk-squash-bot.mickeymousekwok97.workers.dev/ranking";
+        const WORKER_URL =
+            "https://hk-squash-bot.mickeymousekwok97.workers.dev";
+
+        const RANKING_API = `${WORKER_URL}/ranking`;
 
         const rankingPopup =
             document.getElementById(
@@ -899,7 +901,7 @@
         async function loadLastChecked() {
             const label = document.getElementById("lastChecked");
             try {
-                const response = await fetch("./last_checked.json", { cache: "no-store" });
+                const response = await fetch(`${WORKER_URL}/last-checked`, { cache: "no-store" });
                 if (!response.ok) throw new Error("Unable to load last checked time");
                 const metadata = await response.json();
                 if (!metadata.last_checked) return;

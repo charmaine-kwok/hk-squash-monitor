@@ -30,7 +30,36 @@ Individual player match results can be viewed here:
 The web interface is powered by GitHub Pages and automatically reads the latest reconstructed player matches, schedule and player roster/ranking data.
 “Last checked” shows the latest successful results check for all monitored divisions
 in Hong Kong time, even when no scores changed. It does not indicate a player or
-ranking data refresh.
+ranking data refresh. Its timestamp is stored in Cloudflare Workers KV, not Git.
+
+The Worker must expose a public `GET /last-checked` endpoint returning the JSON
+value of `monitor:last_checked` from the `RANKING_CACHE` KV binding (or
+`{"last_checked": null}` when absent), with CORS enabled and
+`Cache-Control: no-store`. Add the following inside the Worker's `fetch` handler,
+before its existing routes:
+
+```js
+if (request.method === "GET" && url.pathname === "/last-checked") {
+  try {
+    const data = await env.RANKING_CACHE.get("monitor:last_checked", "json");
+    return Response.json(data ?? { last_checked: null }, {
+      headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    console.error("Last checked lookup failed:", error);
+    return Response.json({ error: "Unable to load last checked time" }, {
+      status: 500,
+      headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" },
+    });
+  }
+}
+```
+
+The GitHub Actions workflow writes this key after a successful check and data
+save. Configure the repository secret `CLOUDFLARE_API_TOKEN` with
+Workers KV Storage Write permission, and repository variables
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_KV_NAMESPACE_ID` for that namespace.
+KV changes may take time to appear globally.
 
 ## Features
 

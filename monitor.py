@@ -302,9 +302,9 @@ def save_website_schedule(results, checked_at):
     with open("docs/schedule.json", "w", encoding="utf-8") as file:
         json.dump(results, file, indent=2, ensure_ascii=False)
 
-    if checked_at is not None:
-        with open("docs/last_checked.json", "w", encoding="utf-8") as file:
-            json.dump({"last_checked": checked_at.isoformat()}, file, indent=2)
+    if checked_at is not None and os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
+            file.write(f"last_checked={checked_at.isoformat()}\n")
 
 
 def check_for_updates(

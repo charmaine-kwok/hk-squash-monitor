@@ -28,6 +28,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check squash results
+        id: check_results
         if: github.event.action == 'check-squash-results' || github.event_name == 'workflow_dispatch'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -55,7 +56,6 @@ jobs:
             roster_history.json \
             docs/player_matches.json \
             docs/schedule.json \
-            docs/last_checked.json \
             docs/players.json
 
           if git diff --cached --quiet; then
@@ -64,3 +64,20 @@ jobs:
             git commit -m "Update squash results"
             git push
           fi
+
+      - name: Update last checked in KV
+        if: steps.check_results.outputs.last_checked != ''
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_NAMESPACE: ${{ vars.CLOUDFLARE_KV_NAMESPACE_ID }}
+          LAST_CHECKED: ${{ steps.check_results.outputs.last_checked }}
+        run: |
+          payload=$(jq -cn --arg timestamp "$LAST_CHECKED" '{last_checked: $timestamp}')
+          curl --fail-with-body --silent --show-error \
+            --request PUT \
+            --header "Authorization: Bearer $CF_TOKEN" \
+            --header "Content-Type: application/octet-stream" \
+            --data-binary "$payload" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/storage/kv/namespaces/$CF_NAMESPACE/values/monitor%3Alast_checked" \
+            | jq -e '.success == true' > /dev/null
