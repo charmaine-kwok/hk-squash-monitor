@@ -28,6 +28,9 @@ Individual player match results can be viewed here:
 **https://charmaine-kwok.github.io/hk-squash-monitor/**
 
 The web interface is powered by GitHub Pages and automatically reads the latest reconstructed player matches, schedule and player roster/ranking data.
+“Last checked” shows the latest successful results check for all monitored divisions
+in Hong Kong time, even when no scores changed. It does not indicate a player or
+ranking data refresh.
 
 ## Features
 

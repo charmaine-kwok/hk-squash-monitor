@@ -55,6 +55,7 @@ jobs:
             roster_history.json \
             docs/player_matches.json \
             docs/schedule.json \
+            docs/last_checked.json \
             docs/players.json
 
           if git diff --cached --quiet; then

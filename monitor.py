@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
@@ -293,6 +294,17 @@ def save_results(results):
             indent=2,
             ensure_ascii=False,
         )
+
+
+def save_website_schedule(results, checked_at):
+    os.makedirs("docs", exist_ok=True)
+
+    with open("docs/schedule.json", "w", encoding="utf-8") as file:
+        json.dump(results, file, indent=2, ensure_ascii=False)
+
+    if checked_at is not None:
+        with open("docs/last_checked.json", "w", encoding="utf-8") as file:
+            json.dump({"last_checked": checked_at.isoformat()}, file, indent=2)
 
 
 def check_for_updates(
@@ -693,6 +705,7 @@ def main():
 
     current_results = {}
     pending_counts = {}
+    valid_check = True
 
     for league_name in LEAGUES:
         url = results_url(league_name)
@@ -700,12 +713,16 @@ def main():
         print(f"Fetching Division " f"{league_name}...")
 
         matches = get_matches(url)
+        if not matches:
+            print(f"⚠️ No fixtures returned for {league_name}; last checked time will not be updated.")
+            valid_check = False
 
         for match_id, match in matches.items():
             if not match.get("result"):
                 continue
             valid, reason = validate_team_result(league_name, match["result"])
             if not valid:
+                valid_check = False
                 print(f"⚠️ Invalid result ignored: {league_name} | {match_id} | {reason}")
                 old_result = previous_results.get(league_name, {}).get(match_id, {}).get("result", "")
                 match["result"] = old_result if old_result and validate_team_result(league_name, old_result)[0] else ""
@@ -718,12 +735,15 @@ def main():
 
         print(f"Division " f"{league_name}: " f"{len(matches)} matches, " f"{not_updated} results " f"not updated")
 
+    checked_at = datetime.now(timezone.utc) if valid_check else None
+
     if not previous_results:
         print("\nNo previous " "results found.")
 
         print("Saving current results " "as baseline.")
 
         save_results(current_results)
+        save_website_schedule(current_results, checked_at)
 
         if BOT_COMMAND == "checkscore":
             lines = build_check_summary(pending_counts)
@@ -868,22 +888,7 @@ def main():
 
     save_results(current_results)
 
-    os.makedirs(
-        "docs",
-        exist_ok=True,
-    )
-
-    with open(
-        "docs/schedule.json",
-        "w",
-        encoding="utf-8",
-    ) as file:
-        json.dump(
-            current_results,
-            file,
-            indent=2,
-            ensure_ascii=False,
-        )
+    save_website_schedule(current_results, checked_at)
 
 
 if __name__ == "__main__":

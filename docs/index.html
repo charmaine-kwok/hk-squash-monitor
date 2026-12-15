@@ -51,6 +51,12 @@
             color: #6b7280;
         }
 
+        .last-checked {
+            margin: 6px 0 0;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
         .title-row {
             display: flex;
             align-items: center;
@@ -606,6 +612,7 @@
             <p class="subtitle">
                 Hong Kong Squash Main League
             </p>
+            <p id="lastChecked" class="last-checked">Last checked: unavailable</p>
         </div>
 
         <div class="tabs">
@@ -889,6 +896,30 @@
 
         const DEFAULT_LEAGUE = "L4";
 
+        async function loadLastChecked() {
+            const label = document.getElementById("lastChecked");
+            try {
+                const response = await fetch("./last_checked.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("Unable to load last checked time");
+                const metadata = await response.json();
+                if (!metadata.last_checked) return;
+                const checked = new Date(metadata.last_checked);
+                if (Number.isNaN(checked.getTime())) throw new Error("Invalid last checked time");
+                const formatted = new Intl.DateTimeFormat("en-GB", {
+                    timeZone: "Asia/Hong_Kong",
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hourCycle: "h23"
+                }).format(checked);
+                label.textContent = `Last checked: ${formatted} HKT`;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
         function populateLeagueOptions(select, leaguesByName) {
             const leagues = Object.keys(leaguesByName);
             const orderedLeagues = leagues.includes(DEFAULT_LEAGUE)
@@ -967,6 +998,8 @@
         }
 
         async function loadData() {
+
+            loadLastChecked();
 
             try {
 
