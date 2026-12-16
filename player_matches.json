@@ -830,6 +830,62 @@
         }
       ],
       "notification_sent": true
+    },
+    "28/11/2026|Grit Squash-1|Raimondi College|Kwun Chung Sports Centre|17:00:00": {
+      "week": "week 4",
+      "date": "28/11/2026",
+      "team1": "Grit Squash-1",
+      "team2": "Raimondi College",
+      "team_result": "3-2(0-3,0-3,3-0,3-0,CR)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Cai On Chit",
+          "player1_hks_no": "35500",
+          "player2": "Tang Tin Ming Helios",
+          "player2_hks_no": "34414",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Lee Yan Chak",
+          "player1_hks_no": "35501",
+          "player2": "Tang Yat Ming",
+          "player2_hks_no": "34867",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Chan Yan Tung Jasmine",
+          "player1_hks_no": "35236",
+          "player2": "Lai Mei Wang",
+          "player2_hks_no": "35361",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Au Wan Hang",
+          "player1_hks_no": "35493",
+          "player2": "Lam Chak Him",
+          "player2_hks_no": "34853",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Cheung Aiden Kinlong",
+          "player1_hks_no": "36906",
+          "player2": null,
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {
@@ -1992,6 +2048,52 @@
         }
       ],
       "notification_sent": false
+    },
+    "11/12/2026|JESSICA L4 Mochis|Hong Kong Football Club L4A|HK Squash Centre|19:00:00": {
+      "week": "week 7",
+      "date": "11/12/2026",
+      "team1": "JESSICA L4 Mochis",
+      "team2": "Hong Kong Football Club L4A",
+      "team_result": "2-2(0-3,3-0,0-3,3-2)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Man Yu Ching",
+          "player1_hks_no": "33953",
+          "player2": "Yu Bella",
+          "player2_hks_no": "35352",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Pang Sze Yiu",
+          "player1_hks_no": "35157",
+          "player2": "Law Tsz Ting",
+          "player2_hks_no": "34134",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Sun Hoi Ting",
+          "player1_hks_no": "35410",
+          "player2": "Ho Suet Ying",
+          "player2_hks_no": "34651",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Li Wai Wai",
+          "player1_hks_no": "35194",
+          "player2": "Wan Esther",
+          "player2_hks_no": "33570",
+          "score": "3-2",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   }
 }

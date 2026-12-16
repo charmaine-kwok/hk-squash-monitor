@@ -95,11 +95,11 @@
     "Raimondi College": {
       "34414": {
         "name": "Tang Tin Ming Helios",
-        "average": 16.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 33.0,
-        "won": 0,
+        "average": 20.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 60.0,
+        "won": 1,
         "lost": 2
       },
       "34418": {
@@ -132,9 +132,27 @@
       "34853": {
         "name": "Lam Chak Him",
         "average": 3.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 6.0,
+        "won": 0,
+        "lost": 2
+      },
+      "34867": {
+        "name": "Tang Yat Ming",
+        "average": 24.0,
         "matches_played": 1,
         "published_games_played": 1,
-        "total_game_points": 3.0,
+        "total_game_points": 24.0,
+        "won": 1,
+        "lost": 0
+      },
+      "35361": {
+        "name": "Lai Mei Wang",
+        "average": 6.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 6.0,
         "won": 0,
         "lost": 1
       }
@@ -151,6 +169,24 @@
       },
       "35236": {
         "name": "Chan Yan Tung Jasmine",
+        "average": 16.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 33.0,
+        "won": 1,
+        "lost": 1
+      },
+      "36906": {
+        "name": "Cheung Aiden Kinlong",
+        "average": 12.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 24.0,
+        "won": 1,
+        "lost": 1
+      },
+      "35500": {
+        "name": "Cai On Chit",
         "average": 12.0,
         "matches_played": 1,
         "published_games_played": 1,
@@ -158,14 +194,23 @@
         "won": 0,
         "lost": 1
       },
-      "36906": {
-        "name": "Cheung Aiden Kinlong",
+      "35501": {
+        "name": "Lee Yan Chak",
         "average": 9.0,
         "matches_played": 1,
         "published_games_played": 1,
         "total_game_points": 9.0,
         "won": 0,
         "lost": 1
+      },
+      "35493": {
+        "name": "Au Wan Hang",
+        "average": 18.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 18.0,
+        "won": 1,
+        "lost": 0
       }
     },
     "Electrify Squash Club D15": {
@@ -1023,30 +1068,30 @@
       },
       "34134": {
         "name": "Law Tsz Ting",
-        "average": 18.5,
-        "matches_played": 6,
-        "published_games_played": 6,
-        "total_game_points": 111.0,
+        "average": 17.14,
+        "matches_played": 7,
+        "published_games_played": 7,
+        "total_game_points": 120.0,
         "won": 4,
-        "lost": 2
+        "lost": 3
       },
       "34651": {
         "name": "Ho Suet Ying",
-        "average": 19.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 39.0,
-        "won": 2,
+        "average": 20.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 60.0,
+        "won": 3,
         "lost": 0
       },
       "33570": {
         "name": "Wan Esther",
-        "average": 15.75,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 63.0,
+        "average": 14.4,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 72.0,
         "won": 3,
-        "lost": 1
+        "lost": 2
       },
       "34138": {
         "name": "Fong Chui Ping",
@@ -1059,11 +1104,11 @@
       },
       "35352": {
         "name": "Yu Bella",
-        "average": 24.75,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 99.0,
-        "won": 4,
+        "average": 25.2,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 126.0,
+        "won": 5,
         "lost": 0
       },
       "33757": {
@@ -1254,11 +1299,11 @@
       },
       "35157": {
         "name": "Pang Sze Yiu",
-        "average": 21.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 63.0,
-        "won": 3,
+        "average": 21.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 87.0,
+        "won": 4,
         "lost": 0
       },
       "27974": {
@@ -1272,21 +1317,30 @@
       },
       "35410": {
         "name": "Sun Hoi Ting",
-        "average": 21.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 21.0,
+        "average": 13.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 27.0,
         "won": 1,
-        "lost": 0
+        "lost": 1
       },
       "35194": {
         "name": "Li Wai Wai",
-        "average": 18.0,
+        "average": 15.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 30.0,
+        "won": 2,
+        "lost": 0
+      },
+      "33953": {
+        "name": "Man Yu Ching",
+        "average": 12.0,
         "matches_played": 1,
         "published_games_played": 1,
-        "total_game_points": 18.0,
-        "won": 1,
-        "lost": 0
+        "total_game_points": 12.0,
+        "won": 0,
+        "lost": 1
       }
     }
   }
