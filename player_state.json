@@ -820,20 +820,20 @@
       "35392": {
         "name": "Yu Wing Tung",
         "average": 12.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 24.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 36.0,
         "won": 1,
-        "lost": 1
+        "lost": 2
       },
       "35464": {
         "name": "Tam Sum Yi",
-        "average": 15.0,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 60.0,
+        "average": 13.8,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 69.0,
         "won": 2,
-        "lost": 2
+        "lost": 3
       },
       "35441": {
         "name": "Kwok Wai Yin",
@@ -855,21 +855,21 @@
       },
       "29719": {
         "name": "Chung Wai Ting",
-        "average": 14.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 42.0,
+        "average": 12.0,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 48.0,
         "won": 2,
-        "lost": 1
+        "lost": 2
       },
       "35467": {
         "name": "Lau Yuk Yee",
-        "average": 6.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 12.0,
+        "average": 5.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 15.0,
         "won": 0,
-        "lost": 2
+        "lost": 3
       },
       "35271": {
         "name": "Lam Lai Kuen",
@@ -1207,11 +1207,11 @@
       },
       "34354": {
         "name": "Lam Ngo Sze Osee",
-        "average": 24.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 24.0,
-        "won": 1,
+        "average": 25.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 51.0,
+        "won": 2,
         "lost": 0
       },
       "34206": {
@@ -1225,11 +1225,11 @@
       },
       "34848": {
         "name": "Guttendorf Zoe",
-        "average": 8.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 24.0,
-        "won": 1,
+        "average": 10.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 42.0,
+        "won": 2,
         "lost": 2
       },
       "35075": {
@@ -1243,12 +1243,21 @@
       },
       "34012": {
         "name": "Pun Zhe Qiao Kimi",
-        "average": 18.6,
-        "matches_played": 5,
-        "published_games_played": 5,
-        "total_game_points": 93.0,
-        "won": 4,
+        "average": 19.5,
+        "matches_played": 6,
+        "published_games_played": 6,
+        "total_game_points": 117.0,
+        "won": 5,
         "lost": 1
+      },
+      "23946": {
+        "name": "Ng Jessica Yuk Mui",
+        "average": 21.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 21.0,
+        "won": 1,
+        "lost": 0
       }
     },
     "JESSICA L4 Mochis": {

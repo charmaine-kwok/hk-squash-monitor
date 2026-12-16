@@ -2094,6 +2094,52 @@
         }
       ],
       "notification_sent": true
+    },
+    "11/12/2026|Kwai Tsing District Squash Club L4|JESSICA L4|Kwun Chung Sports Centre|19:00:00": {
+      "week": "week 7",
+      "date": "11/12/2026",
+      "team1": "Kwai Tsing District Squash Club L4",
+      "team2": "JESSICA L4",
+      "team_result": "0-4(0-3,0-3,0-3,0-3)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Yu Wing Tung",
+          "player1_hks_no": "35392",
+          "player2": "Lam Ngo Sze Osee",
+          "player2_hks_no": "34354",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Tam Sum Yi",
+          "player1_hks_no": "35464",
+          "player2": "Pun Zhe Qiao Kimi",
+          "player2_hks_no": "34012",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Chung Wai Ting",
+          "player1_hks_no": "29719",
+          "player2": "Ng Jessica Yuk Mui",
+          "player2_hks_no": "23946",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Lau Yuk Yee",
+          "player1_hks_no": "35467",
+          "player2": "Guttendorf Zoe",
+          "player2_hks_no": "34848",
+          "score": "0-3",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   }
 }
