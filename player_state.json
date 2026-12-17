@@ -383,19 +383,19 @@
       "34598": {
         "name": "Verma Tara",
         "average": 12.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 12.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 24.0,
         "won": 0,
-        "lost": 1
+        "lost": 2
       },
       "35173": {
         "name": "Chiu Amber Elisabeth",
-        "average": 9.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 9.0,
-        "won": 0,
+        "average": 16.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 33.0,
+        "won": 1,
         "lost": 1
       },
       "34789": {
@@ -409,11 +409,11 @@
       },
       "35000": {
         "name": "Leekha Reyansh",
-        "average": 12.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 24.0,
-        "won": 1,
+        "average": 14.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 42.0,
+        "won": 2,
         "lost": 1
       },
       "36575": {
@@ -428,10 +428,10 @@
       "34884": {
         "name": "Yeoh Shu Ting Alexandra",
         "average": 18.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 36.0,
-        "won": 1,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 54.0,
+        "won": 2,
         "lost": 1
       },
       "34788": {
@@ -445,6 +445,15 @@
       },
       "36586": {
         "name": "Kim Irene",
+        "average": 0.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 0.0,
+        "won": 0,
+        "lost": 1
+      },
+      "36578": {
+        "name": "Kim Eugene",
         "average": 0.0,
         "matches_played": 1,
         "published_games_played": 1,
@@ -660,11 +669,11 @@
     "Kinetic Squash Club 6": {
       "35291": {
         "name": "Man Vincent Winn Siae",
-        "average": 24.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 72.0,
-        "won": 3,
+        "average": 24.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 99.0,
+        "won": 4,
         "lost": 0
       },
       "36670": {
@@ -678,12 +687,12 @@
       },
       "36897": {
         "name": "HO KA IN",
-        "average": 7.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 15.0,
+        "average": 8.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 24.0,
         "won": 0,
-        "lost": 2
+        "lost": 3
       },
       "35272": {
         "name": "Wei Susan",
@@ -696,12 +705,12 @@
       },
       "36899": {
         "name": "Chan Man Wai",
-        "average": 15.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 15.0,
+        "average": 9.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 18.0,
         "won": 1,
-        "lost": 0
+        "lost": 1
       },
       "36442": {
         "name": "Chan Wing Lun",
@@ -714,15 +723,24 @@
       },
       "36904": {
         "name": "Wong Po Yu",
-        "average": 0.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 0.0,
-        "won": 0,
+        "average": 5.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 15.0,
+        "won": 1,
         "lost": 2
       },
       "36462": {
         "name": "Lok Rachel Wing Kiu",
+        "average": 9.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 9.0,
+        "won": 0,
+        "lost": 1
+      },
+      "36443": {
+        "name": "Cheung Wing Sum",
         "average": 9.0,
         "matches_played": 1,
         "published_games_played": 1,

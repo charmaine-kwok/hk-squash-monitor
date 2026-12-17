@@ -886,6 +886,61 @@
         }
       ],
       "notification_sent": true
+    },
+    "12/12/2026|Hong Kong International School D15|Kinetic Squash Club 6|HK Squash Centre|17:00:00": {
+      "week": "week 5",
+      "date": "12/12/2026",
+      "team1": "Hong Kong International School D15",
+      "team2": "Kinetic Squash Club 6",
+      "team_result": "3-2(0-3,3-0,3-1,3-0,0-3)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Verma Tara",
+          "player1_hks_no": "34598",
+          "player2": "Man Vincent Winn Siae",
+          "player2_hks_no": "35291",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Chiu Amber Elisabeth",
+          "player1_hks_no": "35173",
+          "player2": "Cheung Wing Sum",
+          "player2_hks_no": "36443",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Yeoh Shu Ting Alexandra",
+          "player1_hks_no": "34884",
+          "player2": "HO KA IN",
+          "player2_hks_no": "36897",
+          "score": "3-1",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Leekha Reyansh",
+          "player1_hks_no": "35000",
+          "player2": "Chan Man Wai",
+          "player2_hks_no": "36899",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "player1": "Kim Eugene",
+          "player1_hks_no": "36578",
+          "player2": "Wong Po Yu",
+          "player2_hks_no": "36904",
+          "score": "0-3",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {
