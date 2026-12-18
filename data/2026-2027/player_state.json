@@ -95,38 +95,38 @@
     "Raimondi College": {
       "34414": {
         "name": "Tang Tin Ming Helios",
-        "average": 20.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 60.0,
-        "won": 1,
+        "average": 21.75,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 87.0,
+        "won": 2,
         "lost": 2
       },
       "34418": {
         "name": "Chan Yu Hin",
-        "average": 16.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 33.0,
-        "won": 1,
+        "average": 18.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 54.0,
+        "won": 2,
         "lost": 1
       },
       "37194": {
         "name": "Cheng Hoi Him",
-        "average": 10.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 21.0,
-        "won": 1,
+        "average": 12.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 36.0,
+        "won": 2,
         "lost": 1
       },
       "35212": {
         "name": "Dong Zi Yuan",
-        "average": 18.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 18.0,
-        "won": 1,
+        "average": 21.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 42.0,
+        "won": 2,
         "lost": 0
       },
       "34853": {
@@ -153,6 +153,15 @@
         "matches_played": 1,
         "published_games_played": 1,
         "total_game_points": 6.0,
+        "won": 0,
+        "lost": 1
+      },
+      "37188": {
+        "name": "Qiu Yi",
+        "average": 3.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 3.0,
         "won": 0,
         "lost": 1
       }
@@ -557,21 +566,21 @@
       },
       "36525": {
         "name": "Cheung Kwok Po Aurora",
+        "average": 8.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 24.0,
+        "won": 0,
+        "lost": 3
+      },
+      "36526": {
+        "name": "Tsang Kwong Keung",
         "average": 7.5,
         "matches_played": 2,
         "published_games_played": 2,
         "total_game_points": 15.0,
         "won": 0,
         "lost": 2
-      },
-      "36526": {
-        "name": "Tsang Kwong Keung",
-        "average": 9.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 9.0,
-        "won": 0,
-        "lost": 1
       },
       "36527": {
         "name": "Po Wing Yan",
@@ -593,21 +602,21 @@
       },
       "34846": {
         "name": "Wong Chi Kit",
-        "average": 19.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 39.0,
+        "average": 17.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 51.0,
         "won": 1,
-        "lost": 1
+        "lost": 2
       },
       "35268": {
         "name": "Hung Lee Wun",
-        "average": 15.0,
-        "matches_played": 1,
-        "published_games_played": 1,
+        "average": 7.5,
+        "matches_played": 2,
+        "published_games_played": 2,
         "total_game_points": 15.0,
         "won": 1,
-        "lost": 0
+        "lost": 1
       },
       "36891": {
         "name": "wong chung long",
@@ -626,6 +635,15 @@
         "total_game_points": 6.0,
         "won": 0,
         "lost": 1
+      },
+      "35316": {
+        "name": "Chan Suet Yan",
+        "average": 18.0,
+        "matches_played": 1,
+        "published_games_played": 1,
+        "total_game_points": 18.0,
+        "won": 1,
+        "lost": 0
       }
     },
     "Star Squash Club 4": {

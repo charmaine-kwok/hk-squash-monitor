@@ -941,6 +941,61 @@
         }
       ],
       "notification_sent": true
+    },
+    "12/12/2026|Raimondi College|Kwai Tsing District Squash Club D15|HK Squash Centre|17:00:00": {
+      "week": "week 5",
+      "date": "12/12/2026",
+      "team1": "Raimondi College",
+      "team2": "Kwai Tsing District Squash Club D15",
+      "team_result": "4-1(3-0,3-0,3-0,0-3,3-0)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Tang Tin Ming Helios",
+          "player1_hks_no": "34414",
+          "player2": "Wong Chi Kit",
+          "player2_hks_no": "34846",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Dong Zi Yuan",
+          "player1_hks_no": "35212",
+          "player2": "Cheung Kwok Po Aurora",
+          "player2_hks_no": "36525",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Chan Yu Hin",
+          "player1_hks_no": "34418",
+          "player2": "Tsang Kwong Keung",
+          "player2_hks_no": "36526",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Qiu Yi",
+          "player1_hks_no": "37188",
+          "player2": "Chan Suet Yan",
+          "player2_hks_no": "35316",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "player1": "Cheng Hoi Him",
+          "player1_hks_no": "37194",
+          "player2": "Hung Lee Wun",
+          "player2_hks_no": "35268",
+          "score": "3-0",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {
