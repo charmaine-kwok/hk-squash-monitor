@@ -6,22 +6,30 @@ import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
-from config import LEAGUES, results_url
+from config import (
+    ACTIVE_YEAR,
+    LEAGUES,
+    PLAYER_MATCHES_FILE,
+    RESULTS_FILE,
+    WEBSITE_MATCHES_FILE,
+    WEBSITE_SCHEDULE_FILE,
+    results_url,
+)
 from player_matches import (
     audit_and_reopen_corrections,
     audit_player_statistics,
     audit_lineup_order,
     repair_historical_lineups,
     fixture_has_unresolved,
+    load_json,
     mark_fixture_notified,
     process_result_updates,
     repair_unresolved_from_audit,
     retry_unresolved_fixtures,
     save_players_for_website,
+    save_json,
 )
 
-RESULTS_FILE = "results.json"
-PLAYER_MATCHES_FILE = "player_matches.json"
 VALID_SCORES = {"3-0", "3-1", "3-2", "2-3", "1-3", "0-3", "CR", "WO"}
 
 load_dotenv()
@@ -283,6 +291,7 @@ def load_previous_results():
 
 
 def save_results(results):
+    os.makedirs(os.path.dirname(RESULTS_FILE), exist_ok=True)
     with open(
         RESULTS_FILE,
         "w",
@@ -297,14 +306,39 @@ def save_results(results):
 
 
 def save_website_schedule(results, checked_at):
-    os.makedirs("docs", exist_ok=True)
+    os.makedirs(os.path.dirname(WEBSITE_SCHEDULE_FILE), exist_ok=True)
 
-    with open("docs/schedule.json", "w", encoding="utf-8") as file:
+    with open(WEBSITE_SCHEDULE_FILE, "w", encoding="utf-8") as file:
         json.dump(results, file, indent=2, ensure_ascii=False)
 
     if checked_at is not None and os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
             file.write(f"last_checked={checked_at.isoformat()}\n")
+
+
+def publish_seasons():
+    seasons_dir = os.path.join("docs", "seasons")
+    required = ("player_matches.json", "schedule.json", "players.json")
+    seasons = sorted(
+        (
+            name for name in os.listdir(seasons_dir)
+            if os.path.isdir(os.path.join(seasons_dir, name))
+            and all(os.path.isfile(os.path.join(seasons_dir, name, filename)) for filename in required)
+        ),
+        reverse=True,
+    )
+    if ACTIVE_YEAR not in seasons:
+        print(f"Season {ACTIVE_YEAR} is not yet available on the website: published data is incomplete.")
+    save_json(os.path.join("docs", "seasons.json"), {"current": ACTIVE_YEAR, "seasons": seasons})
+
+
+def publish_player_data():
+    if not os.path.exists(WEBSITE_MATCHES_FILE):
+        save_json(WEBSITE_MATCHES_FILE, load_json(PLAYER_MATCHES_FILE))
+    try:
+        save_players_for_website(tuple(LEAGUES))
+    except Exception as error:
+        print("Player page update failed: " f"{error}")
 
 
 def check_for_updates(
@@ -744,6 +778,9 @@ def main():
 
         save_results(current_results)
         save_website_schedule(current_results, checked_at)
+        if valid_check:
+            publish_player_data()
+            publish_seasons()
 
         if BOT_COMMAND == "checkscore":
             lines = build_check_summary(pending_counts)
@@ -881,14 +918,13 @@ def main():
     except Exception as error:
         print("Unresolved match retry " "failed: " f"{error}")
 
-    try:
-        save_players_for_website(("L4", "D15B"))
-    except Exception as error:
-        print("Player page update failed: " f"{error}")
+    publish_player_data()
 
     save_results(current_results)
 
     save_website_schedule(current_results, checked_at)
+    if valid_check:
+        publish_seasons()
 
 
 if __name__ == "__main__":

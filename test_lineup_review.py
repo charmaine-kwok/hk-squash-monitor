@@ -194,7 +194,7 @@ class LineupReviewTests(unittest.TestCase):
 
         snapshot.assert_called_once_with("L4", roster)
         self.assertEqual(output["roster_history"], history)
-        self.assertEqual(save.call_args.args, ("docs/players.json", output))
+        self.assertEqual(save.call_args.args, (pm.WEBSITE_PLAYERS_FILE, output))
 
 
 if __name__ == "__main__":

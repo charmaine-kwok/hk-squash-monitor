@@ -53,12 +53,12 @@ class LastCheckedTests(unittest.TestCase):
         self.run_check(fixtures, {"L4": fixtures})
         self.assertIsNotNone(self.timestamp())
         self.assertTrue(self.timestamp().endswith("+00:00"))
-        self.assertEqual(json.loads(Path("docs", "schedule.json").read_text(encoding="utf-8")), {"L4": fixtures})
+        self.assertEqual(json.loads(Path(monitor.WEBSITE_SCHEDULE_FILE).read_text(encoding="utf-8")), {"L4": fixtures})
 
     def test_first_successful_check_writes_schedule_and_timestamp(self):
         self.run_check({"id": self.fixture})
         self.assertIsNotNone(self.timestamp())
-        self.assertTrue(Path("docs", "schedule.json").exists())
+        self.assertTrue(Path(monitor.WEBSITE_SCHEDULE_FILE).exists())
 
     def test_empty_or_invalid_fetch_does_not_update_timestamp(self):
         self.run_check({})

@@ -14,7 +14,7 @@ The project currently:
 
 - Monitors selected Hong Kong Squash Main League divisions for newly published or corrected results
 - Reconstructs individual player matchups from official team results and player data
-- Provides filters by division, week and team, making it easier to find relevant fixtures and player results
+- Provides a shared season filter and filters by division, week and team
 - Displays live player ranking information by hovering over or tapping a player's name, without needing to manually search for or copy and paste an HKS player number
 - Provides a Players tab for viewing current team rosters, player order, points, games played, wins, losses and divisional ranking data
 - Sends Telegram notifications automatically when new league results are published
@@ -29,8 +29,10 @@ Individual player match results can be viewed here:
 
 The web interface is powered by GitHub Pages and automatically reads the latest reconstructed player matches, schedule and player roster/ranking data.
 “Last checked” shows the latest successful results check for all monitored divisions
-in Hong Kong time, even when no scores changed. It does not indicate a player or
-ranking data refresh. Its timestamp is stored in Cloudflare Workers KV, not Git.
+in Hong Kong time, even when no scores changed. It always refers to the current
+monitored season, including when an older season is selected. It does not
+indicate a player or ranking data refresh. Its timestamp is stored in
+Cloudflare Workers KV, not Git.
 
 The Worker must expose a public `GET /last-checked` endpoint returning the JSON
 value of `monitor:last_checked` from the `RANKING_CACHE` KV binding (or
@@ -71,9 +73,7 @@ KV changes may take time to appear globally.
 - Reconstructs individual player-vs-player matchups
 - Uses player ranking points and registered team order to determine lineups
 - Handles concession results (`CR`)
-- Stores team results in `results.json`
-- Stores reconstructed individual matches in `player_matches.json`
-- Stores player history/state in `player_state.json`
+- Stores each season's results, reconstructed matches and player state separately under `data/<year>/`
 - Publishes individual match results through GitHub Pages
 - Publishes league schedules through GitHub Pages
 - Publishes current team rosters and player statistics through GitHub Pages
@@ -90,7 +90,8 @@ KV changes may take time to appear globally.
 - Division D15B
 - Division L4
 
-League IDs, season and year are configured in `config.py`.
+League IDs and the active year are configured in `config.py`. The `season`
+field in that file refers to the sport, not the competition year.
 
 Current season:
 ```text
@@ -128,7 +129,7 @@ Current season:
        HK Squash results page              HK Squash standings page
                   │
                   ▼
-          compare results.json
+          compare data/<year>/results.json
                   │
           ┌───────┴────────┐
           │                │
@@ -140,8 +141,8 @@ Current season:
                 ┌──────────┼──────────┐
                 │          │          │
                 ▼          ▼          ▼
-         player_matches  player_state  docs/
-             .json          .json      player_matches.json
+         player_matches  player_state  docs/seasons/<year>/
+               .json          .json      player_matches.json
                 │                        │
                 │                        ▼
                 │                 GitHub Pages UI
@@ -165,10 +166,10 @@ GitHub Actions
      ▼
 monitor.py
      │
-     ├── results.json
-     ├── player_matches.json
-     ├── player_state.json
-     └── docs/player_matches.json
+     ├── data/<year>/results.json
+     ├── data/<year>/player_matches.json
+     ├── data/<year>/player_state.json
+     └── docs/seasons/<year>/player_matches.json
 ```
 
 ## Ranking Cache
@@ -247,16 +248,16 @@ The scheduled job:
 1. Triggers the GitHub Action.
 2. Runs `monitor.py`.
 3. Downloads the latest HK Squash results.
-4. Compares them against `results.json`.
+4. Compares them against the active season's `data/<year>/results.json`.
 5. Detects newly published or corrected scores.
 6. Reconstructs individual player matchups.
 7. Sends Telegram notifications when results change.
-8. Updates `results.json`.
-9. Updates `player_matches.json`.
-10. Updates `player_state.json`.
-11. Updates `docs/player_matches.json`.
-12. Updates `docs/schedule.json`.
-13. Updates `docs/players.json`.
+8. Updates `data/<year>/results.json`.
+9. Updates `data/<year>/player_matches.json`.
+10. Updates `data/<year>/player_state.json`.
+11. Updates `docs/seasons/<year>/player_matches.json`.
+12. Updates `docs/seasons/<year>/schedule.json`.
+13. Updates `docs/seasons/<year>/players.json` and the season list.
 14. Commits the latest data back to the repository.
 15. GitHub Pages automatically serves the updated match, schedule and player data.
 
@@ -366,6 +367,7 @@ The web interface is published through GitHub Pages:
 The interface supports:
 
 - Player Matches tab with division, week and team filters
+- one season selector shared by all tabs; changing it resets the other filters
 - each player's registered team order on the match date, when historical roster data is available
 - Schedule tab with division, week and team filters
 - Players tab with division and team filters
@@ -381,12 +383,17 @@ The interface supports:
 The page reads:
 
 ```text
-docs/player_matches.json
-docs/schedule.json
-docs/players.json
+docs/seasons.json
+docs/seasons/<year>/player_matches.json
+docs/seasons/<year>/schedule.json
+docs/seasons/<year>/players.json
 ```
 
 These files are automatically generated or refreshed by the monitoring workflow.
+Older seasons are snapshots: the monitor only updates the configured active
+season. Ranking popups still show live ranking data, including for archived
+seasons. A newly configured season appears in the selector when its schedule,
+player matches and player data are available.
 
 ## League Configuration
 
@@ -394,16 +401,17 @@ League information is stored in `config.py`.
 
 Example:
 ```python
+ACTIVE_YEAR = "2026-2027"
 LEAGUES = {
     "D15B": {
         "id": "D00549",
-        "year": "2026-2027",
+        "year": ACTIVE_YEAR,
         "season": "Squash",
         "pages_id": 25,
     },
     "L4": {
         "id": "D00542",
-        "year": "2026-2027",
+        "year": ACTIVE_YEAR,
         "season": "Squash",
         "pages_id": 25,
     },
@@ -414,6 +422,13 @@ The application automatically generates the results, standings and player URLs f
 
 To monitor another league, add another entry to `LEAGUES`.
 
+To start a new season, update `ACTIVE_YEAR` and the division IDs, page IDs and
+positions to match the new season. Keep every monitored division's `year` set
+to `ACTIVE_YEAR`. The monitor starts a separate baseline and player state for
+that year; existing season folders must remain in the repository to keep their
+history visible. It monitors only the active year. Check that the first
+published player and fixture data are correct after switching.
+
 ## Project Structure
 ```text
 hk-squash-monitor/
@@ -422,14 +437,20 @@ hk-squash-monitor/
 │       └── monitor.yml
 ├── docs/
 │   ├── index.html
-│   └── player_matches.json
+│   ├── seasons.json
+│   └── seasons/<year>/
+│       ├── player_matches.json
+│       ├── schedule.json
+│       └── players.json
+├── data/<year>/
+│   ├── results.json
+│   ├── player_matches.json
+│   ├── player_state.json
+│   └── roster_history.json
 ├── config.py
 ├── monitor.py
 ├── player_matches.py
 ├── standings.py
-├── results.json
-├── player_matches.json
-├── player_state.json
 ├── requirements.txt
 ├── .gitignore
 └── README.md

@@ -615,6 +615,13 @@
             <p id="lastChecked" class="last-checked">Last checked: unavailable</p>
         </div>
 
+        <div class="filters">
+            <div class="filter">
+                <label for="seasonFilter">Season</label>
+                <select id="seasonFilter" disabled></select>
+            </div>
+        </div>
+
         <div class="tabs">
 
             <button type="button" class="tab-button active" data-tab="matchesTab">
@@ -798,6 +805,8 @@
         let data = {};
         let scheduleData = {};
         let playersData = {};
+
+        const seasonFilter = document.getElementById("seasonFilter");
 
         const clearMatchFilters =
             document.getElementById(
@@ -1004,6 +1013,32 @@
             loadLastChecked();
 
             try {
+                const response = await fetch("./seasons.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("Unable to load seasons");
+                const manifest = await response.json();
+                if (!Array.isArray(manifest.seasons) || !manifest.seasons.length ||
+                    !manifest.seasons.every(season => typeof season === "string" && /^\d{4}-\d{4}$/.test(season))) {
+                    throw new Error("Invalid or empty season list");
+                }
+                for (const season of manifest.seasons) {
+                    const option = document.createElement("option");
+                    option.value = season;
+                    option.textContent = season;
+                    seasonFilter.appendChild(option);
+                }
+                seasonFilter.value = manifest.seasons.includes(manifest.current)
+                    ? manifest.current : manifest.seasons[0];
+                await loadSeason();
+            }
+            catch (error) {
+                showDataError(error);
+            }
+        }
+
+        async function loadSeason() {
+            seasonFilter.disabled = true;
+            try {
+                const base = `./seasons/${encodeURIComponent(seasonFilter.value)}`;
 
                 const [
                     playerResponse,
@@ -1011,15 +1046,15 @@
                     playersResponse
                 ] = await Promise.all([
                     fetch(
-                        "./player_matches.json",
+                        `${base}/player_matches.json`,
                         { cache: "no-store" }
                     ),
                     fetch(
-                        "./schedule.json",
+                        `${base}/schedule.json`,
                         { cache: "no-store" }
                     ),
                     fetch(
-                        "./players.json",
+                        `${base}/players.json`,
                         { cache: "no-store" }
                     )
                 ]);
@@ -1042,15 +1077,9 @@
                     );
                 }
 
-                data =
-                    await playerResponse.json();
-
-                scheduleData =
-                    await scheduleResponse.json();
-
-                playersData =
-                    await playersResponse.json();
-
+                [data, scheduleData, playersData] = await Promise.all([
+                    playerResponse.json(), scheduleResponse.json(), playersResponse.json()
+                ]);
 
                 resetAllFilters();
 
@@ -1060,8 +1089,22 @@
 
             }
             catch (error) {
+                showDataError(error);
+            }
+            finally {
+                seasonFilter.disabled = false;
+            }
+        }
 
+        function showDataError(error) {
                 console.error(error);
+                data = {};
+                scheduleData = {};
+                playersData = {};
+                clearMatchFilters.disabled = true;
+                clearScheduleFilters.disabled = true;
+                clearPlayersFilters.disabled = true;
+                rankingPopup.hidden = true;
 
                 matchesContainer.innerHTML = `
             <div class="error">
@@ -1081,9 +1124,9 @@
             </div>
         `;
 
-            }
-
         }
+
+        seasonFilter.addEventListener("change", loadSeason);
 
         function getFixtures(league) {
 

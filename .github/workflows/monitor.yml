@@ -49,14 +49,7 @@ jobs:
           git config user.name "HK Squash Monitor"
           git config user.email "actions@users.noreply.github.com"
 
-          git add \
-            results.json \
-            player_matches.json \
-            player_state.json \
-            roster_history.json \
-            docs/player_matches.json \
-            docs/schedule.json \
-            docs/players.json
+          git add data/ docs/seasons/ docs/seasons.json
 
           if git diff --cached --quiet; then
             echo "No data changes."

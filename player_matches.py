@@ -13,22 +13,19 @@ import requests
 from bs4 import BeautifulSoup
 
 
-from config import players_url, LEAGUES
+from config import (
+    LEAGUES,
+    PLAYER_MATCHES_FILE,
+    PLAYER_STATE_FILE,
+    RESULTS_FILE,
+    ROSTER_HISTORY_FILE,
+    WEBSITE_MATCHES_FILE,
+    WEBSITE_PLAYERS_FILE,
+    players_url,
+)
 
 
 from datetime import datetime
-
-ROSTER_HISTORY_FILE = "roster_history.json"
-
-
-RESULTS_FILE = "results.json"
-
-
-PLAYER_MATCHES_FILE = "player_matches.json"
-
-
-PLAYER_STATE_FILE = "player_state.json"
-
 
 SPECIAL_RESULTS = {"CR", "WO"}
 
@@ -507,9 +504,9 @@ def reopen_invalid_lineups(league_names=("L4", "D15B"), apply_changes=False):
     from tempfile import mkdtemp
 
     backup = mkdtemp(prefix="lineup-review-backup-", dir=".")
-    for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, "docs/player_matches.json"):
+    for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, WEBSITE_MATCHES_FILE):
         if os.path.exists(path):
-            copy2(path, os.path.join(backup, path.replace("/", "_")))
+            copy2(path, os.path.join(backup, path.replace("/", "_").replace("\\", "_")))
     for issue in issues:
         fixture = data[issue["league"]][issue["fixture"]]
         side = issue["side"]
@@ -523,7 +520,7 @@ def reopen_invalid_lineups(league_names=("L4", "D15B"), apply_changes=False):
                 match["status"] = "unresolved"
     save_json(PLAYER_MATCHES_FILE, data)
     os.makedirs("docs", exist_ok=True)
-    save_json("docs/player_matches.json", data)
+    save_json(WEBSITE_MATCHES_FILE, data)
     save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(data))
     print(f"Original files backed up in {backup}")
     return issues
@@ -732,12 +729,12 @@ def repair_historical_lineups(league_names=("L4", "D15B"), apply_changes=False, 
         from tempfile import mkdtemp
 
         backup = mkdtemp(prefix="historical-solver-backup-", dir=".")
-        for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, "docs/player_matches.json"):
+        for path in (PLAYER_MATCHES_FILE, PLAYER_STATE_FILE, WEBSITE_MATCHES_FILE):
             if os.path.exists(path):
-                copy2(path, os.path.join(backup, path.replace("/", "_")))
+                copy2(path, os.path.join(backup, path.replace("/", "_").replace("\\", "_")))
         save_json(PLAYER_MATCHES_FILE, working)
         os.makedirs("docs", exist_ok=True)
-        save_json("docs/player_matches.json", working)
+        save_json(WEBSITE_MATCHES_FILE, working)
         save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(working))
         print("Original files backed up in " + backup)
     return reports
@@ -931,7 +928,7 @@ def repair_unresolved_from_audit(league_names=("L4", "D15B"), apply_changes=Fals
     if apply_changes and repairs:
         save_json(PLAYER_MATCHES_FILE, working)
         os.makedirs("docs", exist_ok=True)
-        save_json("docs/player_matches.json", working)
+        save_json(WEBSITE_MATCHES_FILE, working)
         save_json(PLAYER_STATE_FILE, rebuild_player_state_from_matches(working))
     return repairs
 
@@ -952,6 +949,10 @@ def load_json(path):
 
 
 def save_json(path, data):
+
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
 
     with open(
         path,
@@ -1375,11 +1376,11 @@ def save_players_for_website(
     )
 
     save_json(
-        "docs/players.json",
+        WEBSITE_PLAYERS_FILE,
         output,
     )
 
-    print("Saved player data for " + ", ".join(league_names) + " to docs/players.json.")
+    print("Saved player data for " + ", ".join(league_names) + f" to {WEBSITE_PLAYERS_FILE}.")
 
     return output
 
@@ -2319,7 +2320,7 @@ def mark_fixture_notified(
     )
 
     save_json(
-        "docs/player_matches.json",
+        WEBSITE_MATCHES_FILE,
         player_matches,
     )
 
@@ -2895,7 +2896,7 @@ def retry_unresolved_fixtures(
         )
 
         save_json(
-            "docs/player_matches.json",
+            WEBSITE_MATCHES_FILE,
             player_matches,
         )
 
@@ -2995,7 +2996,7 @@ def process_result_updates(
     )
 
     save_json(
-        "docs/player_matches.json",
+        WEBSITE_MATCHES_FILE,
         player_matches,
     )
 
@@ -3364,7 +3365,7 @@ def audit_and_reopen_corrections(
     )
 
     save_json(
-        "docs/player_matches.json",
+        WEBSITE_MATCHES_FILE,
         player_matches,
     )
 
