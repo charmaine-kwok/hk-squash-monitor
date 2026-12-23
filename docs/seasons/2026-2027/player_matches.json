@@ -996,6 +996,66 @@
         }
       ],
       "notification_sent": true
+    },
+    "19/12/2026|French Boast Club|Raimondi College|Sir Denys Roberts Squash Court|17:00:00": {
+      "week": "week 6",
+      "date": "19/12/2026",
+      "team1": "French Boast Club",
+      "team2": "Raimondi College",
+      "team_result": "5-0(CR,CR,CR,CR,CR)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Yim Tsz Kin",
+          "player1_hks_no": "36922",
+          "player2": null,
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Chou Kowk Wai",
+          "player1_hks_no": "35010",
+          "player2": null,
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Chiu Ho Ying",
+          "player1_hks_no": "35443",
+          "player2": null,
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "LEUNG SUM MUI CRYSTAL",
+          "player1_hks_no": "36917",
+          "player2": null,
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Wang Wai Kuen",
+          "player1_hks_no": "35440",
+          "player2": null,
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {
