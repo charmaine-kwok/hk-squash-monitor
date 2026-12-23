@@ -1056,6 +1056,60 @@
         }
       ],
       "notification_sent": true
+    },
+    "12/12/2026|Electrify Squash Club D15|Star Squash Club 4|HK Squash Centre|17:00:00": {
+      "week": "week 5",
+      "date": "12/12/2026",
+      "team1": "Electrify Squash Club D15",
+      "team2": "Star Squash Club 4",
+      "team_result": "4-1(3-0,0-3,3-0,3-0,CR)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Lau Man Kit",
+          "player2": "TSOI Hiu Tung",
+          "score": "3-0",
+          "status": "confirmed",
+          "player1_hks_no": "35827",
+          "player2_hks_no": "36931"
+        },
+        {
+          "position": 2,
+          "player1": "Law Sheung Chit",
+          "player2": "Lau Siu To",
+          "score": "0-3",
+          "status": "confirmed",
+          "player1_hks_no": "36219",
+          "player2_hks_no": "36932"
+        },
+        {
+          "position": 3,
+          "player1": "Au Cheuk Ting",
+          "player2": null,
+          "score": "3-0",
+          "status": "unresolved",
+          "player1_hks_no": "36053"
+        },
+        {
+          "position": 4,
+          "player1": "Cheng Ho Yan",
+          "player2": null,
+          "score": "3-0",
+          "status": "unresolved",
+          "player1_hks_no": "34708"
+        },
+        {
+          "position": 5,
+          "score": "CR",
+          "effective_score": "3-0",
+          "result_type": "concession",
+          "player1": "Tang Ranqi",
+          "player1_hks_no": "36666",
+          "player2": null,
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": false
     }
   },
   "L4": {
@@ -2446,6 +2500,52 @@
           "player1": null,
           "player2": "Wan Esther",
           "player2_hks_no": "33570",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
+    },
+    "11/12/2026|Hong Kong Football Club L4B|Hong Kong Cricket Club L4|Hong Kong Football Club|19:00:00": {
+      "week": "week 7",
+      "date": "11/12/2026",
+      "team1": "Hong Kong Football Club L4B",
+      "team2": "Hong Kong Cricket Club L4",
+      "team_result": "1-3(0-3,3-0,2-3,0-3)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Cheng Chen Kaja",
+          "player1_hks_no": "33257",
+          "player2": "Leung Lilian Wai Shan",
+          "player2_hks_no": "28446",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Dua Jigyasa",
+          "player1_hks_no": "34108",
+          "player2": "Adjemian Kasey",
+          "player2_hks_no": "34078",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Lim Zi Xuan Leanna",
+          "player1_hks_no": "37251",
+          "player2": "Verma Tara",
+          "player2_hks_no": "34598",
+          "score": "2-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Hui Kristal",
+          "player1_hks_no": "34937",
+          "player2": "Chiu Amber Elisabeth",
+          "player2_hks_no": "35173",
+          "score": "0-3",
           "status": "confirmed"
         }
       ],
