@@ -1261,12 +1261,12 @@
     "JESSICA L4": {
       "34327": {
         "name": "Cai Yuxi Serena",
-        "average": 23.5,
-        "matches_played": 6,
-        "published_games_played": 6,
-        "total_game_points": 141.0,
+        "average": 21.86,
+        "matches_played": 7,
+        "published_games_played": 7,
+        "total_game_points": 153.0,
         "won": 5,
-        "lost": 1
+        "lost": 2
       },
       "34354": {
         "name": "Lam Ngo Sze Osee",
@@ -1279,21 +1279,21 @@
       },
       "34206": {
         "name": "Chiu Yuet Yi",
-        "average": 18.0,
-        "matches_played": 5,
-        "published_games_played": 5,
-        "total_game_points": 90.0,
-        "won": 5,
+        "average": 18.5,
+        "matches_played": 6,
+        "published_games_played": 6,
+        "total_game_points": 111.0,
+        "won": 6,
         "lost": 0
       },
       "34848": {
         "name": "Guttendorf Zoe",
-        "average": 10.5,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 42.0,
+        "average": 9.0,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 45.0,
         "won": 2,
-        "lost": 2
+        "lost": 3
       },
       "35075": {
         "name": "Yeung Hei Lo Keiko",
@@ -1306,12 +1306,12 @@
       },
       "34012": {
         "name": "Pun Zhe Qiao Kimi",
-        "average": 19.5,
-        "matches_played": 6,
-        "published_games_played": 6,
-        "total_game_points": 117.0,
+        "average": 18.0,
+        "matches_played": 7,
+        "published_games_played": 7,
+        "total_game_points": 126.0,
         "won": 5,
-        "lost": 1
+        "lost": 2
       },
       "23946": {
         "name": "Ng Jessica Yuk Mui",
@@ -1326,11 +1326,11 @@
     "JESSICA L4 Mochis": {
       "34461": {
         "name": "Jin Olivia",
-        "average": 25.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 75.0,
-        "won": 3,
+        "average": 25.5,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 102.0,
+        "won": 4,
         "lost": 0
       },
       "34258": {
@@ -1362,11 +1362,11 @@
       },
       "34039": {
         "name": "Wong Wun Yin",
-        "average": 25.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 51.0,
-        "won": 2,
+        "average": 25.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 75.0,
+        "won": 3,
         "lost": 0
       },
       "35157": {
@@ -1380,20 +1380,20 @@
       },
       "27974": {
         "name": "Ho Chin Pik",
-        "average": 16.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 33.0,
+        "average": 13.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 39.0,
         "won": 1,
-        "lost": 1
+        "lost": 2
       },
       "35410": {
         "name": "Sun Hoi Ting",
-        "average": 13.5,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 27.0,
-        "won": 1,
+        "average": 15.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 45.0,
+        "won": 2,
         "lost": 1
       },
       "35194": {
