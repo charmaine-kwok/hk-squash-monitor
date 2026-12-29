@@ -225,11 +225,11 @@
     "Electrify Squash Club D15": {
       "35827": {
         "name": "Lau Man Kit",
-        "average": 20.25,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 81.0,
-        "won": 3,
+        "average": 20.4,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 102.0,
+        "won": 4,
         "lost": 1
       },
       "35351": {
@@ -270,39 +270,39 @@
       },
       "35828": {
         "name": "Lai Long Kin",
+        "average": 17.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 51.0,
+        "won": 1,
+        "lost": 2
+      },
+      "32865": {
+        "name": "Ng Dick Hei",
         "average": 19.5,
         "matches_played": 2,
         "published_games_played": 2,
         "total_game_points": 39.0,
-        "won": 1,
-        "lost": 1
-      },
-      "32865": {
-        "name": "Ng Dick Hei",
-        "average": 21.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 21.0,
-        "won": 1,
+        "won": 2,
         "lost": 0
       },
       "36219": {
         "name": "Law Sheung Chit",
-        "average": 10.0,
-        "matches_played": 3,
-        "published_games_played": 3,
-        "total_game_points": 30.0,
-        "won": 2,
+        "average": 11.25,
+        "matches_played": 4,
+        "published_games_played": 4,
+        "total_game_points": 45.0,
+        "won": 3,
         "lost": 1
       },
       "35223": {
         "name": "Cheung Chi Yiu",
         "average": 9.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 9.0,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 18.0,
         "won": 0,
-        "lost": 1
+        "lost": 2
       },
       "36053": {
         "name": "Au Cheuk Ting",
@@ -705,20 +705,20 @@
     "Kinetic Squash Club 6": {
       "35291": {
         "name": "Man Vincent Winn Siae",
-        "average": 24.75,
-        "matches_played": 4,
-        "published_games_played": 4,
-        "total_game_points": 99.0,
-        "won": 4,
+        "average": 25.2,
+        "matches_played": 5,
+        "published_games_played": 5,
+        "total_game_points": 126.0,
+        "won": 5,
         "lost": 0
       },
       "36670": {
         "name": "Poon Ka Hei Joshua",
-        "average": 15.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 30.0,
-        "won": 1,
+        "average": 18.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 54.0,
+        "won": 2,
         "lost": 1
       },
       "36897": {
@@ -741,12 +741,12 @@
       },
       "36899": {
         "name": "Chan Man Wai",
-        "average": 9.0,
-        "matches_played": 2,
-        "published_games_played": 2,
-        "total_game_points": 18.0,
+        "average": 7.0,
+        "matches_played": 3,
+        "published_games_played": 3,
+        "total_game_points": 21.0,
         "won": 1,
-        "lost": 1
+        "lost": 2
       },
       "36442": {
         "name": "Chan Wing Lun",
@@ -759,21 +759,21 @@
       },
       "36904": {
         "name": "Wong Po Yu",
-        "average": 5.0,
-        "matches_played": 3,
-        "published_games_played": 3,
+        "average": 3.75,
+        "matches_played": 4,
+        "published_games_played": 4,
         "total_game_points": 15.0,
         "won": 1,
-        "lost": 2
+        "lost": 3
       },
       "36462": {
         "name": "Lok Rachel Wing Kiu",
-        "average": 9.0,
-        "matches_played": 1,
-        "published_games_played": 1,
-        "total_game_points": 9.0,
+        "average": 7.5,
+        "matches_played": 2,
+        "published_games_played": 2,
+        "total_game_points": 15.0,
         "won": 0,
-        "lost": 1
+        "lost": 2
       },
       "36443": {
         "name": "Cheung Wing Sum",

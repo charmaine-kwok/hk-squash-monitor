@@ -1110,6 +1110,61 @@
         }
       ],
       "notification_sent": false
+    },
+    "19/12/2026|Kinetic Squash Club 6|Electrify Squash Club D15|Cornwall Street Squash Centre|17:00:00": {
+      "week": "week 6",
+      "date": "19/12/2026",
+      "team1": "Kinetic Squash Club 6",
+      "team2": "Electrify Squash Club D15",
+      "team_result": "2-3(3-0,3-0,0-3,0-3,0-3)",
+      "individual_matches": [
+        {
+          "position": 1,
+          "player1": "Man Vincent Winn Siae",
+          "player1_hks_no": "35291",
+          "player2": "Lai Long Kin",
+          "player2_hks_no": "35828",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 2,
+          "player1": "Poon Ka Hei Joshua",
+          "player1_hks_no": "36670",
+          "player2": "Cheung Chi Yiu",
+          "player2_hks_no": "35223",
+          "score": "3-0",
+          "status": "confirmed"
+        },
+        {
+          "position": 3,
+          "player1": "Lok Rachel Wing Kiu",
+          "player1_hks_no": "36462",
+          "player2": "Lau Man Kit",
+          "player2_hks_no": "35827",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 4,
+          "player1": "Chan Man Wai",
+          "player1_hks_no": "36899",
+          "player2": "Ng Dick Hei",
+          "player2_hks_no": "32865",
+          "score": "0-3",
+          "status": "confirmed"
+        },
+        {
+          "position": 5,
+          "player1": "Wong Po Yu",
+          "player1_hks_no": "36904",
+          "player2": "Law Sheung Chit",
+          "player2_hks_no": "36219",
+          "score": "0-3",
+          "status": "confirmed"
+        }
+      ],
+      "notification_sent": true
     }
   },
   "L4": {
