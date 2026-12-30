@@ -1466,7 +1466,7 @@
           ]
         },
         "Squashathon Ladies": {
-          "effective_date": "2026-12-15",
+          "effective_date": "2026-12-30",
           "players": [
             {
               "order": 1,
@@ -1518,6 +1518,18 @@
             },
             {
               "order": 5,
+              "hks_no": "35487",
+              "name": "Koh Yi LIn",
+              "ranking": "0",
+              "points": null,
+              "overall_rank": null,
+              "games_played": 0,
+              "won": 0,
+              "lost": 0,
+              "total_game_points": 0.0
+            },
+            {
+              "order": 6,
               "hks_no": "35085",
               "name": "Cheung Diana",
               "ranking": "0",
@@ -1529,7 +1541,7 @@
               "total_game_points": 12.0
             },
             {
-              "order": 6,
+              "order": 7,
               "hks_no": "30714",
               "name": "Tsang Ka Lei Carrie",
               "ranking": "19",
@@ -1541,7 +1553,7 @@
               "total_game_points": 51.0
             },
             {
-              "order": 7,
+              "order": 8,
               "hks_no": "35473",
               "name": "Lin Jia Li",
               "ranking": "0",
@@ -1553,7 +1565,7 @@
               "total_game_points": 0.0
             },
             {
-              "order": 8,
+              "order": 9,
               "hks_no": "35854",
               "name": "Wong Chor Wai",
               "ranking": "0",
@@ -1565,7 +1577,7 @@
               "total_game_points": 21.0
             },
             {
-              "order": 9,
+              "order": 10,
               "hks_no": "36135",
               "name": "Chan Tat Ki",
               "ranking": "0",
@@ -1577,7 +1589,7 @@
               "total_game_points": 3.0
             },
             {
-              "order": 10,
+              "order": 11,
               "hks_no": "36061",
               "name": "Ho Hoi Yan",
               "ranking": "0",
@@ -2540,6 +2552,65 @@
             "36061": {
               "name": "Ho Hoi Yan",
               "order": 10,
+              "ranking": "0"
+            }
+          }
+        },
+        "2026-12-30": {
+          "players": {
+            "32610": {
+              "name": "Chung Wing Yin",
+              "order": 1,
+              "ranking": "0"
+            },
+            "34870": {
+              "name": "Chak Wai Suen",
+              "order": 2,
+              "ranking": "6"
+            },
+            "31848": {
+              "name": "Yuen Wai Ting",
+              "order": 3,
+              "ranking": "0"
+            },
+            "29533": {
+              "name": "Cheung Hoi Suen",
+              "order": 4,
+              "ranking": "0"
+            },
+            "35487": {
+              "name": "Koh Yi LIn",
+              "order": 5,
+              "ranking": "0"
+            },
+            "35085": {
+              "name": "Cheung Diana",
+              "order": 6,
+              "ranking": "0"
+            },
+            "30714": {
+              "name": "Tsang Ka Lei Carrie",
+              "order": 7,
+              "ranking": "19"
+            },
+            "35473": {
+              "name": "Lin Jia Li",
+              "order": 8,
+              "ranking": "0"
+            },
+            "35854": {
+              "name": "Wong Chor Wai",
+              "order": 9,
+              "ranking": "0"
+            },
+            "36135": {
+              "name": "Chan Tat Ki",
+              "order": 10,
+              "ranking": "0"
+            },
+            "36061": {
+              "name": "Ho Hoi Yan",
+              "order": 11,
               "ranking": "0"
             }
           }
